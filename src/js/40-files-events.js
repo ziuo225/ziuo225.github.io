@@ -1396,12 +1396,12 @@
      ========================================================= */
   function buildVCardText() {
     const lines = [
-      'BEGIN:VCARD', 'VERSION:3.0', 'N:朱;嘉硕;;;', 'FN:朱嘉硕', 'NICKNAME:ZJS',
+      'BEGIN:VCARD', 'VERSION:3.0', 'N:朱;嘉硕;;;', 'FN:朱嘉硕', 'NICKNAME:ZIUO',
       'TITLE:软件技术专业学生 · 前端与界面设计',
       'EMAIL;TYPE=INTERNET:' + EMAIL,
       'URL:' + SITE_URL,
       'URL;TYPE=GitHub:' + GITHUB_URL,
-      'NOTE:个人空间 ZJS OS 11 — 7 件可直接体验的作品：霓虹崩解 / MONO Web IDE / Lumen / Flow / Orbit / Pulse / Morrow',
+      'NOTE:个人空间 ZIUO OS 11 — 7 件可直接体验的作品：霓虹崩解 / MONO Web IDE / Lumen / Flow / Orbit / Pulse / Morrow',
       'END:VCARD'
     ];
     return lines.join('\r\n') + '\r\n';
@@ -1410,7 +1410,7 @@
     const updated = '2026-12-27';
     const out = [];
     out.push('# 朱嘉硕 · 个人简历（网页版摘要）', '');
-    out.push('> 本文件由个人空间 ziuo225.github.io/ziuo.github.io 根据站内真实内容自动生成 · 更新于 ' + updated, '');
+    out.push('> 本文件由个人空间 ziuo225.github.io 根据站内真实内容自动生成 · 更新于 ' + updated, '');
     out.push('## 联系方式');
     out.push('- 邮箱：' + EMAIL);
     out.push('- GitHub 仓库：' + GITHUB_URL);
@@ -1562,8 +1562,8 @@
     if (name === 'copy-sysinfo') {
       const theme = THEME_INFO[prefs.theme];
       const info = [
-        'ZJS OS 11 · Build 2026.12',
-        '设备名称：ZJS-SURFACE（机械革命 蛟龙系列）',
+        'ZIUO OS 11 · Build 2026.12',
+        '设备名称：ZIUO-SURFACE（机械革命 蛟龙系列）',
         '用户：朱嘉硕 · 软件技术专业 · 大一在读',
         '处理器：AMD Ryzen 9 9955HX（16 核 32 线程）',
         '内存：16 GB DDR5 · 5600 MHz',
@@ -1582,7 +1582,7 @@
       if (btn && btn.dataset.busy === '1') return;
       if (btn) { btn.dataset.busy = '1'; btn.disabled = true; }
       showToast('正在向 GitHub 查询最新提交…', 2200, 'refresh', { force: true });
-      fetch('https://api.github.com/repos/ziuo225/ziuo.github.io/commits?per_page=1', { headers: { Accept: 'application/vnd.github+json' } })
+      fetch('https://api.github.com/repos/ziuo225/ziuo225.github.io/commits?per_page=1', { headers: { Accept: 'application/vnd.github+json' } })
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then((list) => {
           const c = Array.isArray(list) && list[0];
@@ -1593,7 +1593,7 @@
           const when = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())} ${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`;
           const line = `最新提交 ${sha} · ${when} · ${msg}`;
           showToast('已连接 GitHub · ' + line, 4400, 'check', { force: true });
-          try { pushNotification({ title: 'GitHub 仓库近况', body: 'ziuo225/ziuo.github.io · ' + line, icon: 'cloud', tone: 'paper', app: 'system' }); } catch (err) {}
+          try { pushNotification({ title: 'GitHub 仓库近况', body: 'ziuo225/ziuo225.github.io · ' + line, icon: 'cloud', tone: 'paper', app: 'system' }); } catch (err) {}
         })
         .catch((err) => {
           showToast('暂时无法连接 GitHub API（' + ((err && err.message) || '网络受限') + '），可稍后重试或直接打开仓库', 3600, 'info', { force: true });

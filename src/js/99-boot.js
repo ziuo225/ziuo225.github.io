@@ -78,7 +78,7 @@
         const lockNow = $('#lockScreen');
         if (lockNow && lockNow.classList.contains('is-open')) return;
         if (isGuestMode()) { showToast('欢迎来到朱嘉硕的作品空间 · 访客展示模式开放 7 件作品，个人应用已隐藏', 4200, 'sparkles'); return; }
-        showToast(isMobile() ? '欢迎来到 ZJS OS 11 · 点按图标开始探索' : '欢迎回来，朱嘉硕 · 双击打开 · 拖动图标自由摆放 · 空白处拖动框选', 4200, 'sparkles');
+        showToast(isMobile() ? '欢迎来到 ZIUO OS 11 · 点按图标开始探索' : '欢迎回来，朱嘉硕 · 双击打开 · 拖动图标自由摆放 · 空白处拖动框选', 4200, 'sparkles');
       }, 1100);
     }
   }

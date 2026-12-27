@@ -225,7 +225,7 @@
     const success = $('.ct-success', el);
     if (!form || !success) return;
     let lastDraft = null;
-    const draftText = (d) => `给朱嘉硕的信\n称呼：${d.name}\n联系方式：${d.email}\n\n${d.message}\n\n—— 写于 ZJS OS 11 · ${new Date().toLocaleString('zh-CN', { hour12: false })}`;
+    const draftText = (d) => `给朱嘉硕的信\n称呼：${d.name}\n联系方式：${d.email}\n\n${d.message}\n\n—— 写于 ZIUO OS 11 · ${new Date().toLocaleString('zh-CN', { hour12: false })}`;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const nameField = form.elements['name'];
@@ -400,7 +400,7 @@
     } catch (err) { history = []; }
     let historyIndex = history.length;
     const termSaveHistory = () => { try { localStorage.setItem(TERM_HISTORY_KEY, JSON.stringify(history.slice(-40))); } catch (err) {} };
-    const promptHTML = '<span class="tp">zjs@studio ~ %</span>';
+    const promptHTML = '<span class="tp">ZIUO@studio ~ %</span>';
 
     const scrollBottom = () => { screen.scrollTop = screen.scrollHeight; };
     const print = (html, cls) => {
@@ -413,7 +413,7 @@
     const printBanner = () => {
       const banner = document.createElement('div');
       banner.className = 'term-line term-banner';
-      banner.textContent = 'ZJS Terminal · zsh 5.9';
+      banner.textContent = 'ZIUO Terminal · zsh 5.9';
       screen.appendChild(banner);
       print('<span class="term-dim">输入 help 查看可用命令，或输入 open works 打开作品集。</span>');
     };
@@ -499,9 +499,9 @@
      ██████╗
      ╚═════╝</span>`);
         print(`<div class="term-out">
-          <span>zjs@studio</span><span>朱嘉硕的个人空间</span>
-          <span>OS</span><span>ZJS OS 11 · Windows 11 Concept</span>
-          <span>Host</span><span>ZJS-SURFACE · 机械革命 蛟龙系列</span>
+          <span>ZIUO@studio</span><span>朱嘉硕的个人空间</span>
+          <span>OS</span><span>ZIUO OS 11 · Windows 11 Concept</span>
+          <span>Host</span><span>ZIUO-SURFACE · 机械革命 蛟龙系列</span>
           <span>CPU</span><span>AMD Ryzen 9 9955HX（16 核 32 线程）</span>
           <span>GPU</span><span>NVIDIA GeForce RTX 5060 Laptop GPU</span>
           <span>Kernel</span><span>HTML + CSS + vanilla JS（单文件）</span>
@@ -621,7 +621,7 @@
         const lumenDone = (lumenState.tasks || []).filter((t) => t.done).length;
         const lumenAll = (lumenState.tasks || []).length;
         const reviewDone = Object.keys(lumenState.recall || {}).length;
-        print('<span class="term-bright">ZJS OS · 此刻状态</span>');
+        print('<span class="term-bright">ZIUO OS · 此刻状态</span>');
         const winList = Array.from(document.querySelectorAll('.window')).map((w) => w.dataset.app).filter(Boolean);
         print(`<div class="term-out">
           <span>时间</span><span>${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}</span>
@@ -823,7 +823,7 @@
      - 设置（prefs）实时合并到其它标签页并重绘，不需刷新
      - 其它应用数据（Flow / Lumen / Orbit / Pulse / 笔记…）被另一标签页修改时，
        顶部弹出“刷新同步”提示，避免旧标签页继续保存覆盖新数据；若本页在提示后仍保存，会升级为冲突警告 */
-  const ZJS_TAB_ID = 'tab-' + Math.random().toString(36).slice(2, 10);
+  const ZIUO_TAB_ID = 'tab-' + Math.random().toString(36).slice(2, 10);
   const __nativeLocalSetItem = Storage.prototype.setItem;
   const zjsStaleKeys = new Set();
   const zjsLastRemoteAt = new Map();
@@ -858,7 +858,7 @@
   }
   function zjsHandleRemoteUpdate(key, value, from) {
     if (!key || typeof key !== 'string') return;
-    if (from && from === ZJS_TAB_ID) return;
+    if (from && from === ZIUO_TAB_ID) return;
     if (key.indexOf('zjs-win11-') !== 0) return;
     if (key === 'zjs-win11-data-snapshots' || key === 'zjs-win11-backup-meta' || key === 'zjs-win11-geo-ip-cache') return;
     const now = Date.now();
@@ -877,7 +877,7 @@
         zjsShowSyncBanner(key, true);
       }
       try {
-        if (zjsSyncChannel) zjsSyncChannel.postMessage({ type: 'zjs-sync', key: key, value: String(value), from: ZJS_TAB_ID, at: Date.now() });
+        if (zjsSyncChannel) zjsSyncChannel.postMessage({ type: 'zjs-sync', key: key, value: String(value), from: ZIUO_TAB_ID, at: Date.now() });
       } catch (err) {}
     }
   };

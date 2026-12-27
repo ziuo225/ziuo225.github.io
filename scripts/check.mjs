@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ZJS OS 11 · 静态质量闸门（零依赖，可在 CI 直接运行）
+ * ZIUO OS 11 · 静态质量闸门（零依赖，可在 CI 直接运行）
  * 覆盖：模板块语法、JSON 数据块、CSS 花括号与关键 token、外链收敛、静态资源引用、
  *       PWA / SEO / 站点配置一致性、src 与 dist 产物一致性。
  */

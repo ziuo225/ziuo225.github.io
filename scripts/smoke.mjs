@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ZJS OS 11 · 端到端冒烟（Playwright）
+ * ZIUO OS 11 · 端到端冒烟（Playwright）
  * 流程：锁屏 → 访客体验 → 作品集打开 7 件作品并逐一体验 → 关闭窗口；另验证账号登录、桌面入口与新项目 iframe 载入。
  * 运行：npm install && npx playwright install chromium && npm run smoke
  */

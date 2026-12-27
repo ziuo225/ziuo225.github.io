@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /*?guest=1
 
-Sitemap: https://ziuo225.github.io/ziuo.github.io/sitemap.xml
+Sitemap: https://ziuo225.github.io/sitemap.xml

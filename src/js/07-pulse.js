@@ -437,7 +437,7 @@ stop(); // 取消订阅`
   }
 }
 
-await copyText('Hello, ZJS');`
+await copyText('Hello, ZIUO');`
     },
     {
       id: 'pu-download-file', title: '下载文本 / 文件 downloadFile', lang: 'js', tags: ['DOM', '文件'], fav: false, copies: 5,
@@ -1288,7 +1288,7 @@ curl -s https://api.example.com/users | python -m json.tool
 # POST 发送 JSON
 curl -X POST https://api.example.com/login \\
   -H "Content-Type: application/json" \\
-  -d '{"name": "zjs", "password": "***"}'
+  -d '{"name": "ZIUO", "password": "***"}'
 
 # 只看响应头 / 状态码
 curl -I https://example.com

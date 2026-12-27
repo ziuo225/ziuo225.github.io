@@ -4,8 +4,8 @@
      Data
      ========================================================= */
   const EMAIL = '2822563319@qq.com';
-  const GITHUB_URL = 'https://github.com/ziuo225/ziuo.github.io';
-  const SITE_URL = 'https://ziuo225.github.io/ziuo.github.io/';
+  const GITHUB_URL = 'https://github.com/ziuo225/ziuo225.github.io';
+  const SITE_URL = 'https://ziuo225.github.io/';
   const ACCOUNT_PASSWORD = 'zjs2026';
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const $ = (selector, root) => (root || document).querySelector(selector);
@@ -559,14 +559,14 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
             </div>
             <div class="hr-chip">
               ${icon('github')}
-              <b><em>GITHUB</em><span>ziuo225/ziuo.github.io</span></b>
+              <b><em>GITHUB</em><span>ziuo225/ziuo225.github.io</span></b>
               <button class="hr-chip-copy" type="button" data-action="copy-github-url" title="复制仓库地址">复制</button>
               <a class="hr-chip-copy" href="${GITHUB_URL}" target="_blank" rel="noopener">打开</a>
             </div>
           </div>
           <div class="about-meta">
             <div class="about-socials">
-              <a class="social-btn" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub · ziuo225/ziuo.github.io">${icon('github')}</a>
+              <a class="social-btn" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub · ziuo225/ziuo225.github.io">${icon('github')}</a>
               <a class="social-btn" href="mailto:${EMAIL}" aria-label="发送邮件" title="发邮件 · ${EMAIL}">${icon('mail')}</a>
             </div>
           </div>
@@ -589,7 +589,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
           </div>
           <div class="code-float">
             <div class="cf-head"><span class="cf-dots"><i></i><i></i><i></i></span>profile.js</div>
-            <pre><span class="c-key">const</span> zjs = {
+            <pre><span class="c-key">const</span> ZIUO = {
   role: <span class="c-str">"software student"</span>,
   base: <span class="c-str">"Xingtai, Hebei"</span>,
   focus: [<span class="c-str">"UI"</span>, <span class="c-str">"Web"</span>, <span class="c-str">"Curiosity"</span>],
@@ -887,7 +887,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
             <button type="button" data-set-tab="data">${icon('layers')}<span>数据</span></button>
             <button type="button" data-set-tab="about">${icon('info')}<span>关于本机</span></button>
           </nav>
-          <div class="set-side-foot"><b>ZJS OS 11</b>Personal OS · Build 2026.12</div>
+          <div class="set-side-foot"><b>ZIUO OS 11</b>Personal OS · Build 2026.12</div>
         </aside>
         <section class="set-main" id="setMain" aria-live="polite">
           <div class="set-pane is-active" data-pane="personal">
@@ -1072,24 +1072,24 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
 
           <div class="set-pane" data-pane="about">
             <h2>关于本机</h2>
-            <p class="set-lead">这是一台名为 ZJS-SURFACE 的个人工作站，硬件规格取自作者日常使用的机械革命蛟龙系列笔记本；桌面系统则是一个用 HTML、CSS 与原生 JavaScript 手写的网页概念。</p>
+            <p class="set-lead">这是一台名为 ZIUO-SURFACE 的个人工作站，硬件规格取自作者日常使用的机械革命蛟龙系列笔记本；桌面系统则是一个用 HTML、CSS 与原生 JavaScript 手写的网页概念。</p>
             <div class="sys-hero">
               <span class="sys-logo">Z</span>
               <div>
-                <h3>ZJS OS 11</h3>
+                <h3>ZIUO OS 11</h3>
                 <p>朱嘉硕的个人空间 · Windows 11 Concept</p>
                 <div class="sys-chips"><span>Monochrome</span><span>Liquid Glass</span><span>Single File</span></div>
               </div>
             </div>
             <div class="set-block">
-              <div class="set-block-head"><h3>设备规格</h3><small>ZJS-SURFACE · 机械革命 蛟龙系列</small></div>
+              <div class="set-block-head"><h3>设备规格</h3><small>ZIUO-SURFACE · 机械革命 蛟龙系列</small></div>
               <div class="spec-grid">
-                <div class="spec"><small>设备名称</small><b>ZJS-SURFACE</b></div>
+                <div class="spec"><small>设备名称</small><b>ZIUO-SURFACE</b></div>
                 <div class="spec"><small>处理器</small><b>AMD Ryzen 9 9955HX（16 核 32 线程）</b></div>
                 <div class="spec"><small>内存</small><b>16 GB DDR5 · 5600 MHz</b></div>
                 <div class="spec"><small>存储</small><b>约 1 TB（C: 300 GB / D: 652 GB）</b></div>
                 <div class="spec"><small>图形</small><b>NVIDIA GeForce RTX 5060 Laptop GPU</b></div>
-                <div class="spec"><small>系统版本</small><b>ZJS OS 11 · Build 2026.12</b></div>
+                <div class="spec"><small>系统版本</small><b>ZIUO OS 11 · Build 2026.12</b></div>
                 <div class="spec"><small>显示分辨率</small><b data-spec="resolution">1440 × 900</b></div>
                 <div class="spec"><small>当前主题</small><b data-spec="theme">晨雾白 · 浅色</b></div>
               </div>
@@ -1101,7 +1101,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
               <a class="btn btn-glass btn-sm" href="${GITHUB_URL}" target="_blank" rel="noopener">${icon('github')}<span>GitHub 仓库</span></a>
               <button class="btn btn-glass btn-sm" type="button" data-open="contact">${icon('mail')}<span>联系我</span></button>
             </div>
-            <p class="sys-foot">这是一个用 HTML、CSS 与原生 JavaScript 手写的单文件个人空间，没有使用任何框架。桌面、窗口管理、贴靠布局、开始菜单、命令面板与终端都是真实可交互的；源码公开在 <a href="${GITHUB_URL}" target="_blank" rel="noopener">github.com/ziuo225/ziuo.github.io</a>，联系邮箱 <a href="mailto:${EMAIL}">${EMAIL}</a>。</p>
+            <p class="sys-foot">这是一个用 HTML、CSS 与原生 JavaScript 手写的单文件个人空间，没有使用任何框架。桌面、窗口管理、贴靠布局、开始菜单、命令面板与终端都是真实可交互的；源码公开在 <a href="${GITHUB_URL}" target="_blank" rel="noopener">github.com/ziuo225/ziuo225.github.io</a>，联系邮箱 <a href="mailto:${EMAIL}">${EMAIL}</a>。</p>
           </div>
         </section>
       </div>
@@ -1113,7 +1113,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
       <div class="terminal-app">
         <div class="term-screen" id="termScreen" role="log" aria-live="polite"></div>
         <div class="term-input-row">
-          <span class="tp">zjs@studio ~ %</span>
+          <span class="tp">ZIUO@studio ~ %</span>
           <input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="终端命令输入">
           <span class="term-hint">Enter 运行 · ↑↓ 历史 · help</span>
         </div>
@@ -1520,21 +1520,21 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
   }
 
 /* =========================================================
-     ZJS Browser — embedded browser app
+     ZIUO Browser — embedded browser app
      ========================================================= */
   const browserSession = { tabs: [], activeId: null, seq: 0, pendingUrl: null, open: null };
   const BROWSER_MAX_TABS = 8;
-  const BROWSER_NEWTAB = 'zjs://newtab';
+  const BROWSER_NEWTAB = 'ZIUO://newtab';
   const BROWSER_SITE_TITLES = { 'baidu.com': '百度', 'sogou.com': '搜狗搜索', 'example.com': 'Example Domain', 'cn.bing.com': '必应', 'bing.com': '必应' };
   /* Known to refuse framing (X-Frame-Options / CSP); skip the iframe and offer a clean fallback. */
   const BROWSER_BLOCKED_HOSTS = ['baidu.com', 'sogou.com', 'so.com', '360.cn', 'bing.com', 'google.com', 'github.com', 'youtube.com', 'zhihu.com', 'weibo.com', 'weibo.cn', 'taobao.com', 'tmall.com', 'jd.com', 'bilibili.com', 'douyin.com', 'xiaohongshu.com', 'qq.com', '163.com', 'sina.com.cn', 'sohu.com', 'csdn.net', 'juejin.cn', 'gitee.com', 'douban.com', 'meituan.com', 'dianping.com', '12306.cn', 'ctrip.com', 'pinduoduo.com', 'toutiao.com', 'kuaishou.com', 'wechat.com', 'feishu.cn', 'notion.so', 'stackoverflow.com', 'openai.com', 'chatgpt.com', 'claude.ai', 'reddit.com', 'discord.com', 'facebook.com', 'instagram.com', 'x.com', 'twitter.com', 'linkedin.com', 'tiktok.com', 'netflix.com', 'spotify.com', 'wikipedia.org', 'amazon.com', 'apple.com', 'microsoft.com'];
   const BROWSER_SHORTCUTS = [
-    { url: 'zjs://about', name: '关于我', desc: '个人介绍与联系方式', icon: 'user', ink: true },
-    { url: 'zjs://works', name: '作品集', desc: `${PROJECTS.length} 个可体验作品`, icon: 'folder', ink: true },
-    { url: 'zjs://skills', name: '能力图谱', desc: '6 个成长维度', icon: 'layers', ink: false },
-    { url: 'zjs://journey', name: '成长足迹', desc: '故事才写到第一页', icon: 'clock', ink: false },
-    { url: 'zjs://contact', name: '联系我', desc: '开放交流与合作', icon: 'mail', ink: true },
-    { url: 'zjs://now', name: '现在', desc: '最近在做、在学、在想', icon: 'sparkles', ink: false }
+    { url: 'ZIUO://about', name: '关于我', desc: '个人介绍与联系方式', icon: 'user', ink: true },
+    { url: 'ZIUO://works', name: '作品集', desc: `${PROJECTS.length} 个可体验作品`, icon: 'folder', ink: true },
+    { url: 'ZIUO://skills', name: '能力图谱', desc: '6 个成长维度', icon: 'layers', ink: false },
+    { url: 'ZIUO://journey', name: '成长足迹', desc: '故事才写到第一页', icon: 'clock', ink: false },
+    { url: 'ZIUO://contact', name: '联系我', desc: '开放交流与合作', icon: 'mail', ink: true },
+    { url: 'ZIUO://now', name: '现在', desc: '最近在做、在学、在想', icon: 'sparkles', ink: false }
   ];
   const BROWSER_EXT_LINKS = [
     { url: 'https://www.baidu.com/', name: '百度', host: 'www.baidu.com', fav: 'B' },
@@ -1542,13 +1542,13 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
     { url: 'https://example.com/', name: 'Example Domain', host: 'example.com', fav: 'E' }
   ];
   const BROWSER_PAGES = [
-    { url: 'zjs://now', title: '现在', icon: 'sparkles', desc: '一份持续更新的近况：正在做的项目、正在学的内容、最近在想的话和这个月的小目标。', keywords: '现在 近况 now 正在做 正在学 目标 动态' },
-    { url: 'zjs://about', title: '关于我', icon: 'user', desc: '个人介绍与联系方式。', keywords: '关于我 朱嘉硕 个人介绍 about' },
-    { url: 'zjs://works', title: '作品集', icon: 'folder', desc: `${PROJECTS.length} 个可体验作品：${PROJECTS.map((p) => p.title).join('、')}。`, keywords: `作品集 作品 项目 设计 works portfolio ${PROJECTS.map((p) => p.id).join(' ')} neon monoide 霓虹崩解 mono web ide dawnui` },
-    { url: 'zjs://skills', title: '能力图谱', icon: 'layers', desc: 'HTML、CSS、JavaScript、交互、工具与学习力自评。', keywords: '能力 技能 图谱 雷达 html css javascript 交互 工具 学习 skills' },
-    { url: 'zjs://journey', title: '成长足迹', icon: 'clock', desc: '从 2026.09 走进大学，到个人空间 2.0 上线。', keywords: '成长 足迹 时间线 经历 大学生活 journey timeline' },
-    { url: 'zjs://contact', title: '联系我', icon: 'mail', desc: `邮箱 ${EMAIL} · 开放交流与合作。`, keywords: '联系 邮箱 邮件 合作 contact email' },
-    { url: 'zjs://search', title: '站内搜索', icon: 'search', desc: '搜索作品、页面、技能与成长足迹。', keywords: '搜索 search 查找' }
+    { url: 'ZIUO://now', title: '现在', icon: 'sparkles', desc: '一份持续更新的近况：正在做的项目、正在学的内容、最近在想的话和这个月的小目标。', keywords: '现在 近况 now 正在做 正在学 目标 动态' },
+    { url: 'ZIUO://about', title: '关于我', icon: 'user', desc: '个人介绍与联系方式。', keywords: '关于我 朱嘉硕 个人介绍 about' },
+    { url: 'ZIUO://works', title: '作品集', icon: 'folder', desc: `${PROJECTS.length} 个可体验作品：${PROJECTS.map((p) => p.title).join('、')}。`, keywords: `作品集 作品 项目 设计 works portfolio ${PROJECTS.map((p) => p.id).join(' ')} neon monoide 霓虹崩解 mono web ide dawnui` },
+    { url: 'ZIUO://skills', title: '能力图谱', icon: 'layers', desc: 'HTML、CSS、JavaScript、交互、工具与学习力自评。', keywords: '能力 技能 图谱 雷达 html css javascript 交互 工具 学习 skills' },
+    { url: 'ZIUO://journey', title: '成长足迹', icon: 'clock', desc: '从 2026.09 走进大学，到个人空间 2.0 上线。', keywords: '成长 足迹 时间线 经历 大学生活 journey timeline' },
+    { url: 'ZIUO://contact', title: '联系我', icon: 'mail', desc: `邮箱 ${EMAIL} · 开放交流与合作。`, keywords: '联系 邮箱 邮件 合作 contact email' },
+    { url: 'ZIUO://search', title: '站内搜索', icon: 'search', desc: '搜索作品、页面、技能与成长足迹。', keywords: '搜索 search 查找' }
   ];
 
   function browserIsExternal(url) { return /^https?:\/\//i.test(String(url || '')); }
@@ -1566,7 +1566,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
   }
   function browserParseRoute(url) {
     const raw = String(url || BROWSER_NEWTAB);
-    const m = raw.match(/^zjs:\/\/([^/?#]*)([^?#]*)(?:\?([^#]*))?/i);
+    const m = raw.match(/^ZIUO:\/\/([^/?#]*)([^?#]*)(?:\?([^#]*))?/i);
     let host = (m && m[1] ? m[1] : 'newtab').toLowerCase();
     const path = browserSafeDecode((m && m[2]) || '').replace(/^\/+|\/+$/g, '');
     const params = new URLSearchParams((m && m[3]) || '');
@@ -1576,16 +1576,16 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
   function browserResolveInput(raw) {
     const text = String(raw == null ? '' : raw).trim();
     if (!text) return { error: '输入网址或搜索词' };
-    if (/^zjs:\/\//i.test(text)) {
+    if (/^ZIUO:\/\//i.test(text)) {
       const r = browserParseRoute(text);
       if (r.host === 'newtab') return { kind: 'internal', url: BROWSER_NEWTAB };
-      if (r.host === 'about' || r.host === 'works' || r.host === 'skills' || r.host === 'journey' || r.host === 'contact' || r.host === 'now') return { kind: 'internal', url: 'zjs://' + r.host };
-      if (r.host === 'project') return { kind: 'internal', url: r.path ? 'zjs://project/' + encodeURIComponent(r.path) : 'zjs://works' };
+      if (r.host === 'about' || r.host === 'works' || r.host === 'skills' || r.host === 'journey' || r.host === 'contact' || r.host === 'now') return { kind: 'internal', url: 'ZIUO://' + r.host };
+      if (r.host === 'project') return { kind: 'internal', url: r.path ? 'ZIUO://project/' + encodeURIComponent(r.path) : 'ZIUO://works' };
       if (r.host === 'search') {
         const q = (r.params.get('q') || '').trim();
-        return { kind: 'internal', url: 'zjs://search' + (q ? '?q=' + encodeURIComponent(q) : '') };
+        return { kind: 'internal', url: 'ZIUO://search' + (q ? '?q=' + encodeURIComponent(q) : '') };
       }
-      return { kind: 'internal', url: 'zjs://' + r.host + (r.path ? '/' + encodeURIComponent(r.path) : '') };
+      return { kind: 'internal', url: 'ZIUO://' + r.host + (r.path ? '/' + encodeURIComponent(r.path) : '') };
     }
     if (/^https?:\/\//i.test(text)) {
       try {
@@ -1594,7 +1594,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         return { kind: 'external', url: u.href };
       } catch (err) { return { error: '网址格式不正确，请检查后再试' }; }
     }
-    if (/^[a-z][a-z0-9+.-]*:/i.test(text)) return { error: '为了安全，只支持 http / https 网页与 zjs:// 站内页面' };
+    if (/^[a-z][a-z0-9+.-]*:/i.test(text)) return { error: '为了安全，只支持 http / https 网页与 ZIUO:// 站内页面' };
     const noSpace = !/\s/.test(text);
     const domainLike = noSpace && (
       /^(localhost|\d{1,3}(\.\d{1,3}){3})(:\d+)?(\/.*)?$/i.test(text) ||
@@ -1606,7 +1606,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         return { kind: 'external', url: u.href };
       } catch (err) {}
     }
-    return { kind: 'search', url: 'zjs://search?q=' + encodeURIComponent(text) };
+    return { kind: 'search', url: 'ZIUO://search?q=' + encodeURIComponent(text) };
   }
   function browserTitleFor(url) {
     if (browserIsExternal(url)) {
@@ -1670,7 +1670,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
     return `<div class="bw-pane bw-nt-view" data-bw-page="newtab">
       <div class="bw-nt-inner">
         <header class="bw-nt-head">
-          <div class="bw-nt-brand"><span class="bw-nt-mark">${icon('compass')}</span><div><b>ZJS Browser</b><small>Embedded Browser · 0.1</small></div></div>
+          <div class="bw-nt-brand"><span class="bw-nt-mark">${icon('compass')}</span><div><b>ZIUO Browser</b><small>Embedded Browser · 0.1</small></div></div>
           <span class="bw-nt-status"><i></i>本地运行 · 单文件</span>
         </header>
         <section class="bw-nt-hero">
@@ -1683,9 +1683,9 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
             <button class="bw-nt-go" type="submit"><span>前往</span>${icon('arrow-right')}</button>
           </form>
           <div class="bw-nt-chips">
-            <button class="bw-nt-chip" type="button" data-bw-go="zjs://search?q=Lumen">Lumen</button>
-            <button class="bw-nt-chip" type="button" data-bw-go="zjs://search?q=JavaScript">JavaScript</button>
-            <button class="bw-nt-chip" type="button" data-bw-go="zjs://search?q=作品集">作品集</button>
+            <button class="bw-nt-chip" type="button" data-bw-go="ZIUO://search?q=Lumen">Lumen</button>
+            <button class="bw-nt-chip" type="button" data-bw-go="ZIUO://search?q=JavaScript">JavaScript</button>
+            <button class="bw-nt-chip" type="button" data-bw-go="ZIUO://search?q=作品集">作品集</button>
             <button class="bw-nt-chip" type="button" data-bw-newtab-url="https://www.baidu.com/">百度</button>
             <button class="bw-nt-chip" type="button" data-bw-go="https://example.com/">example.com</button>
           </div>
@@ -1699,7 +1699,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
           <div class="bw-ext-links">${extLinks}</div>
           <p class="bw-nt-note">${icon('info')}<span>受浏览器安全策略和目标网站限制，百度、搜狗等大多数网站不能嵌在小窗口里显示。点上面的卡片会在新标签页或系统浏览器里直接打开，不受内嵌限制；页面内的天气、定位等数据接口仍然可以正常访问外部网络。</span></p>
         </section>
-        <footer class="bw-nt-foot"><span>ZJS BROWSER — 运行在个人空间里的轻量浏览器</span><span>HTML · CSS · JAVASCRIPT</span></footer>
+        <footer class="bw-nt-foot"><span>ZIUO BROWSER — 运行在个人空间里的轻量浏览器</span><span>HTML · CSS · JAVASCRIPT</span></footer>
       </div>
     </div>`;
   }
@@ -1717,8 +1717,8 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
             <div class="bw-stat"><b>2026</b><small>大一在读</small></div>
           </div>
           <div class="bw-cta-row">
-            <button class="btn btn-primary btn-sm" type="button" data-bw-go="zjs://works">${icon('grid')}<span>查看作品集</span>${icon('arrow-right')}</button>
-            <button class="btn btn-glass btn-sm" type="button" data-bw-go="zjs://contact">${icon('mail')}<span>联系我</span></button>
+            <button class="btn btn-primary btn-sm" type="button" data-bw-go="ZIUO://works">${icon('grid')}<span>查看作品集</span>${icon('arrow-right')}</button>
+            <button class="btn btn-glass btn-sm" type="button" data-bw-go="ZIUO://contact">${icon('mail')}<span>联系我</span></button>
           </div>
         </div>
         <aside class="bw-profile" aria-label="个人名片">
@@ -1730,7 +1730,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
           <div class="bw-prof-quote">“先把第一步做出来，剩下的会在路上慢慢清楚。”</div>
         </aside>
       </div>
-      <div class="bw-doc-foot"><span>ZJS://ABOUT</span><button class="bw-textbtn" type="button" data-bw-open-app="about">在桌面打开完整「关于我」${icon('arrow-up-right')}</button></div>
+      <div class="bw-doc-foot"><span>ZIUO://ABOUT</span><button class="bw-textbtn" type="button" data-bw-open-app="about">在桌面打开完整「关于我」${icon('arrow-up-right')}</button></div>
     </div>`;
     return bwDocShell('about', inner, 'bw-about');
   }
@@ -1769,13 +1769,13 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         <section class="bw-now-card is-dark"><div class="bw-now-head"><b>最近在想 / THINKING</b><span>NOTE 014</span></div><p class="bw-now-quote">“工具不该比要做的事更显眼。好的界面，是让人更快忘记界面，直接进入内容。”</p><div class="bw-now-quote-by"><i></i>写在 Lumen 与 Flow 的改版之后</div></section>
         <section class="bw-now-card"><div class="bw-now-head"><b>这个月的小目标 / THIS MONTH</b><span>3 / 5 完成</span></div><div class="bw-now-goals">${goals}</div><div class="bw-now-updated"><i></i>最后更新 · 2026 年 12 月</div></section>
       </div>
-      <div class="bw-doc-foot"><span>ZJS://NOW · UPDATED 2026.12</span><button class="bw-textbtn" type="button" data-bw-go="zjs://contact">有想法？来聊聊${icon('arrow-right')}</button></div>
+      <div class="bw-doc-foot"><span>ZIUO://NOW · UPDATED 2026.12</span><button class="bw-textbtn" type="button" data-bw-go="ZIUO://contact">有想法？来聊聊${icon('arrow-right')}</button></div>
     </div>`;
     return bwDocShell('now', inner);
   }
 
   function renderBwWorks() {
-    const cards = PROJECTS.map((p, i) => `<button class="bw-work" type="button" data-bw-go="zjs://project/${esc(p.id)}" aria-label="查看作品 ${esc(p.title)}">
+    const cards = PROJECTS.map((p, i) => `<button class="bw-work" type="button" data-bw-go="ZIUO://project/${esc(p.id)}" aria-label="查看作品 ${esc(p.title)}">
       <span class="bw-work-no">${pad2(i + 1)}</span>
       <span class="bw-work-body">
         <span class="bw-work-meta">${esc(p.category)} · ${esc(p.year)}</span>
@@ -1786,21 +1786,21 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
       <span class="bw-work-arrow">${icon('arrow-up-right')}</span>
     </button>`).join('');
     const inner = `<div class="bw-doc-head">
-      <div><div class="kicker"><i></i>WORKS <span>/</span> 作品集</div><h1>五个概念作品，<em>五次把想法做出来。</em></h1><p class="bw-doc-lead">从学习仪表盘到代码片段库，每一件都从一个具体的小问题出发。点开任意一个，在浏览器里读完它的设计故事。</p></div>
+      <div><div class="kicker"><i></i>WORKS <span>/</span> 作品集</div><h1>七个概念作品，<em>七次把想法做出来。</em></h1><p class="bw-doc-lead">从学习仪表盘到代码片段库，每一件都从一个具体的小问题出发。点开任意一个，在浏览器里读完它的设计故事。</p></div>
       <div class="bw-doc-actions"><button class="btn btn-glass btn-sm" type="button" data-bw-open-app="works">${icon('monitor')}<span>在桌面打开</span></button></div>
     </div>
     <div class="bw-work-list">${cards}</div>
-    <div class="bw-doc-foot"><span>ZJS://WORKS · 5 PROJECTS</span><button class="bw-textbtn" type="button" data-bw-go="zjs://contact">有想法？一起做出来${icon('arrow-right')}</button></div>`;
+    <div class="bw-doc-foot"><span>ZIUO://WORKS · 7 PROJECTS</span><button class="bw-textbtn" type="button" data-bw-go="ZIUO://contact">有想法？一起做出来${icon('arrow-right')}</button></div>`;
     return bwDocShell('works', inner);
   }
 
   function renderBwProject(id) {
     const index = PROJECTS.findIndex((p) => p.id === id);
-    if (index < 0) return renderBwNotFound('zjs://project/' + id);
+    if (index < 0) return renderBwNotFound('ZIUO://project/' + id);
     const p = PROJECTS[index];
     const prev = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
     const next = PROJECTS[(index + 1) % PROJECTS.length];
-    const inner = `<button class="bw-back" type="button" data-bw-go="zjs://works">${icon('arrow-left')}<span>全部作品</span></button>
+    const inner = `<button class="bw-back" type="button" data-bw-go="ZIUO://works">${icon('arrow-left')}<span>全部作品</span></button>
       <div class="bw-pj-head">
         <div class="kicker"><i></i>SELECTED WORK <span>/</span> ${pad2(index + 1)} — ${esc(p.year)}</div>
         <h1>${esc(p.title)}</h1>
@@ -1821,13 +1821,13 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
           </div>
           <button class="btn btn-primary btn-sm bw-wide" type="button" data-bw-open-project="${esc(p.id)}">${icon('grid')}<span>在桌面窗口打开</span></button>
           <div class="bw-pj-pager">
-            <button type="button" data-bw-go="zjs://project/${esc(prev.id)}" aria-label="上一个作品：${esc(prev.title)}" title="${esc(prev.title)}">${icon('chevron-left')}</button>
+            <button type="button" data-bw-go="ZIUO://project/${esc(prev.id)}" aria-label="上一个作品：${esc(prev.title)}" title="${esc(prev.title)}">${icon('chevron-left')}</button>
             <span>${pad2(index + 1)} / ${pad2(PROJECTS.length)}</span>
-            <button type="button" data-bw-go="zjs://project/${esc(next.id)}" aria-label="下一个作品：${esc(next.title)}" title="${esc(next.title)}">${icon('chevron-right')}</button>
+            <button type="button" data-bw-go="ZIUO://project/${esc(next.id)}" aria-label="下一个作品：${esc(next.title)}" title="${esc(next.title)}">${icon('chevron-right')}</button>
           </div>
         </aside>
       </div>
-      <div class="bw-doc-foot"><span>ZJS://PROJECT/${esc(p.id.toUpperCase())}</span><span>ZJS BROWSER · INTERNAL VIEW</span></div>`;
+      <div class="bw-doc-foot"><span>ZIUO://PROJECT/${esc(p.id.toUpperCase())}</span><span>ZIUO BROWSER · INTERNAL VIEW</span></div>`;
     return bwDocShell('project', inner, 'bw-project');
   }
 
@@ -1842,7 +1842,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
     </div>
     <div class="bw-skill-list">${cards}</div>
     <div class="bw-unlock"><b>正在解锁 →</b>${UNLOCKING.map((item) => `<span class="chip">${esc(item)}</span>`).join('')}</div>
-    <div class="bw-doc-foot"><span>ZJS://SKILLS · SELF ASSESSMENT</span><span>自评仅作展示，会随着学习持续更新</span></div>`;
+    <div class="bw-doc-foot"><span>ZIUO://SKILLS · SELF ASSESSMENT</span><span>自评仅作展示，会随着学习持续更新</span></div>`;
     return bwDocShell('skills', inner);
   }
 
@@ -1861,7 +1861,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
       <div class="bw-doc-actions"><button class="btn btn-glass btn-sm" type="button" data-bw-open-app="journey">${icon('monitor')}<span>在桌面打开</span></button></div>
     </div>
     <div class="bw-jr">${items}</div>
-    <div class="bw-doc-foot"><span>ZJS://JOURNEY · 2026 →</span><span>先完成，再完美；先动手，再等灵感</span></div>`;
+    <div class="bw-doc-foot"><span>ZIUO://JOURNEY · 2026 →</span><span>先完成，再完美；先动手，再等灵感</span></div>`;
     return bwDocShell('journey', inner);
   }
 
@@ -1882,12 +1882,12 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         <h3>源码与近况都在 GitHub</h3>
         <p>这个个人空间的全部源码、提交记录与后续更新都公开在 GitHub 仓库里。欢迎来看、来 Star，或者提一个 Issue 告诉我哪里还能更好。</p>
         <div class="bw-ct-socials">
-          <button type="button" data-bw-ext="${GITHUB_URL}">${icon('github')}<span>ziuo225/ziuo.github.io</span>${icon('arrow-up-right')}</button>
+          <button type="button" data-bw-ext="${GITHUB_URL}">${icon('github')}<span>ziuo225/ziuo225.github.io</span>${icon('arrow-up-right')}</button>
         </div>
         <button class="btn btn-glass btn-sm bw-ct-cta" type="button" data-bw-open-app="contact">${icon('message')}<span>打开完整联系表单</span></button>
       </div>
     </div>
-    <div class="bw-doc-foot"><span>ZJS://CONTACT</span><span>通常 1–2 天内回复邮件</span></div>`;
+    <div class="bw-doc-foot"><span>ZIUO://CONTACT</span><span>通常 1–2 天内回复邮件</span></div>`;
     return bwDocShell('contact', inner);
   }
 
@@ -1907,7 +1907,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
     const data = browserSearchAll(q);
     const total = data.projects.length + data.pages.length + data.skills.length + data.timeline.length;
     const enc = encodeURIComponent(data.q);
-    const suggestions = '<div class="bw-nt-chips"><button class="bw-nt-chip" type="button" data-bw-go="zjs://search?q=Lumen">Lumen</button><button class="bw-nt-chip" type="button" data-bw-go="zjs://search?q=JavaScript">JavaScript</button><button class="bw-nt-chip" type="button" data-bw-go="zjs://search?q=作品集">作品集</button><button class="bw-nt-chip" type="button" data-bw-go="zjs://search?q=联系">联系</button></div>';
+    const suggestions = '<div class="bw-nt-chips"><button class="bw-nt-chip" type="button" data-bw-go="ZIUO://search?q=Lumen">Lumen</button><button class="bw-nt-chip" type="button" data-bw-go="ZIUO://search?q=JavaScript">JavaScript</button><button class="bw-nt-chip" type="button" data-bw-go="ZIUO://search?q=作品集">作品集</button><button class="bw-nt-chip" type="button" data-bw-go="ZIUO://search?q=联系">联系</button></div>';
     let results = '';
     if (!data.q) {
       results = `<div class="bw-empty">${bwTile('search', true)}<b>搜索作品、页面、能力与足迹</b><span>输入关键词，或者直接在上方地址栏输入网址打开外部网页。</span>${suggestions}</div>`;
@@ -1915,7 +1915,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
       results = `<div class="bw-empty">${bwTile('search', false)}<b>站内没有找到 “${esc(data.q)}”</b><span>换一个更短的关键词试试，或者直接使用下面的网络搜索。</span>${suggestions}</div>`;
     } else {
       const sec = (title, en, items) => items.length ? `<section class="bw-res-sec"><div class="bw-res-sec-head"><h3>${title}</h3><span>${en}</span><em>${items.length}</em></div><div class="bw-res-list">${items.join('')}</div></section>` : '';
-      const projItems = data.projects.map((p) => `<button class="bw-res" type="button" data-bw-go="zjs://project/${esc(p.id)}">
+      const projItems = data.projects.map((p) => `<button class="bw-res" type="button" data-bw-go="ZIUO://project/${esc(p.id)}">
         ${bwTile(PROJECT_TILE_ICONS[p.id] || 'grid', true)}
         <span class="bw-res-copy"><b>${esc(p.title)}</b><small>${esc(p.subtitle)}</small></span>
         <span class="bw-res-url">${esc(p.category)} · ${esc(p.year)}</span>${icon('chevron-right')}
@@ -1925,15 +1925,15 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         <span class="bw-res-copy"><b>${esc(pg.title)}</b><small>${esc(pg.desc)}</small></span>
         <span class="bw-res-url">${esc(pg.url)}</span>${icon('chevron-right')}
       </button>`);
-      const skillItems = data.skills.map((s) => `<button class="bw-res" type="button" data-bw-go="zjs://skills">
+      const skillItems = data.skills.map((s) => `<button class="bw-res" type="button" data-bw-go="ZIUO://skills">
         ${bwTile(s.icon, false)}
         <span class="bw-res-copy"><b>${esc(s.name)} · ${s.value}/100</b><small>${esc(s.desc)}</small></span>
-        <span class="bw-res-url">zjs://skills</span>${icon('chevron-right')}
+        <span class="bw-res-url">ZIUO://skills</span>${icon('chevron-right')}
       </button>`);
-      const timelineItems = data.timeline.map((t) => `<button class="bw-res" type="button" data-bw-go="zjs://journey">
+      const timelineItems = data.timeline.map((t) => `<button class="bw-res" type="button" data-bw-go="ZIUO://journey">
         ${bwTile('clock', false)}
         <span class="bw-res-copy"><b>${esc(t.title)} · ${esc(t.date)}</b><small>${esc(t.text)}</small></span>
-        <span class="bw-res-url">zjs://journey</span>${icon('chevron-right')}
+        <span class="bw-res-url">ZIUO://journey</span>${icon('chevron-right')}
       </button>`);
       results = sec('作品', 'PROJECTS', projItems) + sec('页面', 'PAGES', pageItems) + sec('能力', 'SKILLS', skillItems) + sec('成长足迹', 'JOURNEY', timelineItems);
     }
@@ -1957,7 +1957,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
     <div class="bw-search-summary"><span>${summary}</span>${data.q && total ? '<span>按 Enter 可在地址栏重新搜索</span>' : ''}</div>
     ${results}
     ${webCard}
-    <div class="bw-doc-foot"><span>ZJS://SEARCH</span><span>站内搜索 · 不走网络</span></div>`;
+    <div class="bw-doc-foot"><span>ZIUO://SEARCH</span><span>站内搜索 · 不走网络</span></div>`;
     return bwDocShell('search', inner);
   }
 
@@ -1968,7 +1968,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
       <h1>这个站内页面还没有被写出来。</h1>
       <p>可能是地址输入有误，或者页面已经移动。回到新标签页，或者去作品集里逛逛。</p>
       <span class="bw-inline-code">${esc(url)}</span>
-      <div class="bw-cta-row"><button class="btn btn-primary btn-sm" type="button" data-bw-go="zjs://newtab">${icon('home')}<span>回到新标签页</span></button><button class="btn btn-glass btn-sm" type="button" data-bw-go="zjs://works">${icon('grid')}<span>看看作品集</span></button></div>
+      <div class="bw-cta-row"><button class="btn btn-primary btn-sm" type="button" data-bw-go="ZIUO://newtab">${icon('home')}<span>回到新标签页</span></button><button class="btn btn-glass btn-sm" type="button" data-bw-go="ZIUO://works">${icon('grid')}<span>看看作品集</span></button></div>
     </div>`;
     return bwDocShell('notfound', inner);
   }
@@ -2000,7 +2000,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         <div class="bw-cta-row">
           <a class="btn btn-primary btn-sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon('external')}<span>在新标签页打开</span></a>
           <button class="btn btn-glass btn-sm" type="button" data-bw-copy-link>${icon('copy')}<span>复制链接</span></button>
-          <button class="btn btn-glass btn-sm" type="button" data-bw-go="zjs://newtab">${icon('home')}<span>返回主页</span></button>
+          <button class="btn btn-glass btn-sm" type="button" data-bw-go="ZIUO://newtab">${icon('home')}<span>返回主页</span></button>
         </div>
       </div>
     </div>
@@ -2015,7 +2015,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
       <div class="bw-tabsbar">
         <div class="bw-tabs" role="tablist" aria-label="浏览器标签页"></div>
         <button class="bw-newtab" type="button" data-bw-newtab aria-label="新建标签页" title="新建标签页 (Ctrl+T)">${icon('plus')}</button>
-        <span class="bw-tabs-brand" aria-hidden="true">${icon('compass')} ZJS BROWSER</span>
+        <span class="bw-tabs-brand" aria-hidden="true">${icon('compass')} ZIUO BROWSER</span>
       </div>
       <div class="bw-toolbar">
         <div class="bw-nav">
@@ -2309,7 +2309,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         const tab = activeTab();
         if (!value) {
           const route = tab && !browserIsExternal(tab.url) ? browserParseRoute(tab.url) : null;
-          if (route && route.host === 'search') navigate('zjs://search');
+          if (route && route.host === 'search') navigate('ZIUO://search');
           else if (input) input.focus();
           return;
         }
@@ -3265,7 +3265,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
   let notesStore = null;
   let notesSaveTimer = null;
   const notesUi = { query: '', listOpen: false, deleteArmed: null, deleteTimer: null, saveState: 'saved' };
-  const NOTES_WELCOME = `欢迎使用 ZJS 记事本
+  const NOTES_WELCOME = `欢迎使用 ZIUO 记事本
 
 这是一块只属于你的安静书写区，所有内容都保存在浏览器本地。
 
@@ -3318,7 +3318,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
     const now = Date.now();
     if (!data || !Array.isArray(data.notes)) {
       data = {
-        notes: [{ id: npUid(), title: '欢迎使用 ZJS 记事本', content: NOTES_WELCOME, createdAt: now, updatedAt: now }],
+        notes: [{ id: npUid(), title: '欢迎使用 ZIUO 记事本', content: NOTES_WELCOME, createdAt: now, updatedAt: now }],
         activeId: null, wrap: true
       };
     }
@@ -3336,7 +3336,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         createdAt: created, updatedAt: Number(n.updatedAt) || created
       });
     });
-    if (!notes.length) notes.push({ id: npUid(), title: '欢迎使用 ZJS 记事本', content: NOTES_WELCOME, createdAt: now, updatedAt: now });
+    if (!notes.length) notes.push({ id: npUid(), title: '欢迎使用 ZIUO 记事本', content: NOTES_WELCOME, createdAt: now, updatedAt: now });
     data.notes = notes.slice(0, 40);
     if (!data.notes.some((n) => n.id === data.activeId)) data.activeId = data.notes[0].id;
     data.wrap = data.wrap !== false;
@@ -3913,7 +3913,7 @@ ${esc(active.content)}</textarea>
           <span>页面运行时间 <b data-tm-uptime>--</b></span>
           <span>活动窗口 <b data-tm-wincount>${rows.windows.length}</b></span>
           <span>窗口总数 <b data-tm-proc-total>${totalProcs}</b></span>
-          <span>页面 <b>ZJS OS 11 · Build 2026.12</b></span>
+          <span>页面 <b>ZIUO OS 11 · Build 2026.12</b></span>
         </div>
         <p class="tm-note">曲线每秒采集一次，只记录打开任务管理器之后的真实数据：帧率来自 requestAnimationFrame，堆内存来自 performance.memory，存储来自 localStorage 与 IndexedDB 占用。</p>
       </section>
@@ -4199,7 +4199,7 @@ ${esc(active.content)}</textarea>
     works: { name: '作品集', sub: `${PROJECTS.length} 个作品 · 全部可体验`, icon: 'folder', tone: 'dark', tileTone: 'ink', size: [1010, 642], min: [620, 470], group: 'works', render: renderWorks, mount: (el, win) => mountWorks(el, win) },
     neon: { name: '霓虹崩解 NEON FRACTURE', sub: '可体验作品 · 单文件弹球肉鸽', icon: 'neon', tone: 'dark', tileTone: 'ink', size: [1160, 740], min: [560, 470], group: 'neon', render: () => webProjectHTML('neon'), mount: (el, win) => mountWebProject(el, win, 'neon'), url: 'projects/neon-fracture/index.html', frameTitle: '霓虹崩解 v14.0', frameHint: '点击画面后可用键盘 / 鼠标 / 触屏操作 · 离线可玩' },
     monoide: { name: 'MONO Web IDE', sub: '可体验作品 · 浏览器端单文件 IDE', icon: 'ide', tone: 'dark', tileTone: 'ink', size: [1240, 780], min: [600, 480], group: 'monoide', render: () => webProjectHTML('monoide'), mount: (el, win) => mountWebProject(el, win, 'monoide'), url: 'projects/mono-web-ide/mono-web-ide.html', frameTitle: 'MONO Web IDE × DawnUI', frameHint: '离线可直接编辑与预览 · 实验室可另开一页', extraLinks: [{ href: 'projects/mono-web-ide/dawnui-lab.html', label: '布局动效实验室', icon: 'sparkles' }] },
-    browser: { name: '浏览器', sub: 'ZJS Browser · 内嵌视图', icon: 'compass', tone: 'light', tileTone: 'light', size: [1060, 690], min: [460, 360], group: 'browser', render: renderBrowser, mount: (el, win) => mountBrowser(el, win) },
+    browser: { name: '浏览器', sub: 'ZIUO Browser · 内嵌视图', icon: 'compass', tone: 'light', tileTone: 'light', size: [1060, 690], min: [460, 360], group: 'browser', render: renderBrowser, mount: (el, win) => mountBrowser(el, win) },
     explorer: { name: '文件资源管理器', sub: '此电脑 · 桌面', icon: 'explorer', tone: 'light', tileTone: 'light', size: [940, 620], min: [460, 420], group: 'explorer', render: renderExplorer, mount: (el, win) => mountExplorer(el, win) },
     notepad: { name: '记事本', sub: '本地笔记 · 自动保存', icon: 'notepad', tone: 'dark', tileTone: 'ink', size: [920, 600], min: [400, 400], group: 'notepad', render: renderNotepad, mount: (el, win) => mountNotepad(el, win) },
     calc: { name: '计算器', sub: '标准 / 科学', icon: 'calculator', tone: 'light', tileTone: 'light', size: [660, 626], min: [330, 470], group: 'calc', render: renderCalc, mount: (el, win) => mountCalc(el, win) },
@@ -4215,7 +4215,7 @@ ${esc(active.content)}</textarea>
     journey: { name: '成长足迹', sub: '故事才写到第一页', icon: 'clock', tone: 'light', tileTone: 'light', size: [860, 622], min: [540, 470], group: 'journey', render: renderJourney },
     contact: { name: '联系我', sub: '新消息', icon: 'mail', tone: 'dark', tileTone: 'ink', size: [884, 608], min: [560, 480], group: 'contact', render: renderContact, mount: (el) => mountContact(el) },
     settings: { name: '设置', sub: '个性化', icon: 'settings', tone: 'light', tileTone: 'light', size: [900, 614], min: [560, 480], group: 'settings', render: renderSettings, mount: (el, win) => mountSettings(el, win) },
-    terminal: { name: '终端', sub: 'zsh · zjs@studio', icon: 'terminal', tone: 'dark', tileTone: 'ink', size: [724, 452], min: [440, 300], group: 'terminal', render: renderTerminal, mount: (el, win) => mountTerminal(el, win) },
+    terminal: { name: '终端', sub: 'zsh · ZIUO@studio', icon: 'terminal', tone: 'dark', tileTone: 'ink', size: [724, 452], min: [440, 300], group: 'terminal', render: renderTerminal, mount: (el, win) => mountTerminal(el, win) },
     recycle: { name: '回收站', sub: '此电脑', icon: 'trash', tone: 'light', tileTone: 'light', size: [620, 446], min: [360, 300], group: 'recycle', render: renderRecycle, mount: (el, win) => mountRecycle(el, win) }
   };
   const PROJECT_TILE_ICONS = { neon: 'neon', monoide: 'ide', lumen: 'lumen', flow: 'pomodoro', orbit: 'orbit', pulse: 'code', morrow: 'morrow' };

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ZJS OS 11 · 个人空间构建脚本（零依赖）
+ * ZIUO OS 11 · 个人空间构建脚本（零依赖）
  *
  * 把 src/styles/*.css + src/js/*.js 按文件名顺序拼接，注入 src/index.template.html，
  * 输出可离线双击打开的「单文件」：

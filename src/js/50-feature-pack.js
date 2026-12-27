@@ -500,7 +500,7 @@
   function validateBackupPayload(obj) {
     const fail = (msg) => ({ ok: false, error: msg });
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return fail('备份文件内容不是有效的对象');
-    if (obj.format !== 'zjs-space-backup') return fail('这不是 ZJS 空间的全站备份文件（format 不匹配）');
+    if (obj.format !== 'zjs-space-backup') return fail('这不是 ZIUO 空间的全站备份文件（format 不匹配）');
     if (Number(obj.version) !== 1) return fail('备份版本不受支持，当前仅支持 version 1');
     const data = obj.data;
     if (!data || typeof data !== 'object') return fail('备份缺少 data 数据段');
@@ -868,7 +868,7 @@
         });
       }
       const payload = {
-        app: 'ZJS OS 11 · 朱嘉硕的个人空间', format: 'zjs-space-backup', version: 1,
+        app: 'ZIUO OS 11 · 朱嘉硕的个人空间', format: 'zjs-space-backup', version: 1,
         exportedAt: new Date().toISOString(), data: { localStorage: ls, files }
       };
       const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });

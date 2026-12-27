@@ -706,7 +706,7 @@
         <div class="lm-set-body">
           <p class="lm-about-text">Lumen 想做的不是“更漂亮的待办清单”，而是一块安静的学习仪表盘：把每日任务、七天的专注节奏、科目投入和长期趋势放在同一张桌面里；任务可随时编辑，每轮 Flow 专注都会写入可回看的专注记录。</p>
           <div class="lm-about-tags"><span>HTML</span><span>CSS</span><span>原生 JavaScript</span><span>LocalStorage</span><span>JSON 备份</span></div>
-          <div class="lm-about-foot">与 Flow 番茄专注、Morrow 轻天气、Orbit 灵感画布和 Pulse 代码片段库一起，组成 ZJS OS 里五个可以直接体验的作品。</div>
+          <div class="lm-about-foot">与 Flow 番茄专注、Morrow 轻天气、Orbit 灵感画布和 Pulse 代码片段库一起，组成 ZIUO OS 里可以直接体验的作品。</div>
         </div>
       </section>
     </div>`;

@@ -985,7 +985,7 @@
       overlay.classList.remove('is-open');
       overlay.setAttribute('aria-hidden', 'true');
       state.overlayMode = null;
-      showToast('已重新启动 · 欢迎回到 ZJS OS 11', 2800, 'sparkles');
+      showToast('已重新启动 · 欢迎回到 ZIUO OS 11', 2800, 'sparkles');
     }, 1500);
   }
   function dismissSleepOverlay() {
