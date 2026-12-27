@@ -2,8 +2,8 @@
 
 > 以 Windows 11 桌面为灵感的黑白灰个人作品集：锁屏、窗口管理、任务栏、7 件可直接体验的实时作品，以及一套完整的本地数据与备份机制。**构建产物把全部 CSS/JS 内联进单个 HTML，离线双击即可运行；图片、自托管字体与 `projects/` 下的可体验作品位于同级目录，拷贝或部署时请整体带上。**
 
-- 在线地址：https://ziuo486.github.io/
-- 源码仓库：https://github.com/ziuo486/ziuo.github.io
+- 在线地址：https://ziuo225.github.io/ziuo.github.io/
+- 源码仓库：https://github.com/ziuo225/ziuo.github.io
 - 联系邮箱：2822563319@qq.com
 - 本地直接打开：在 `D:\dbapp`（或完整站点文件夹）中双击 `朱嘉硕的个人空间.html` 或根目录 `index.html`（两者内容完全一致，请勿单独移动 HTML 而丢下 `assets/`）
 
@@ -118,9 +118,9 @@ npm run smoke
 
 仓库已包含 `.github/workflows/pages.yml`：
 
-1. 把项目推送到 `https://github.com/ziuo486/ziuo.github.io`（`main` 或 `master` 分支）。
+1. 把项目推送到 `https://github.com/ziuo225/ziuo.github.io`（`main` 或 `master` 分支）。
 2. 打开仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。
-3. 推送后 CI 自动执行：`npm run build` → `npm run check` → Playwright 冒烟（`npm run smoke`）→ 上传 `dist/` → 部署到 https://ziuo486.github.io/ 。
+3. 推送后 CI 自动执行：`npm run build` → `npm run check` → Playwright 冒烟（`npm run smoke`）→ 上传 `dist/` → 部署到 https://ziuo225.github.io/ziuo.github.io/ 。
 
 也可以不用 Actions：直接选择 `Deploy from a branch`，根目录的 `index.html` 已是可用的单文件产物；但推荐 Actions 以获得构建与测试保障。
 
@@ -131,7 +131,7 @@ npm run smoke
 ## 5. 站点配置、外部服务与隐私
 
 - **站点配置**：`data/site.json` 记录姓名、URL、仓库、邮箱、演示密码、构建日期与外部服务清单；`scripts/check.mjs` 会校验邮箱与 URL 和页面 / sitemap 是否一致。
-- **联系方式**：邮箱 `2822563319@qq.com`、GitHub `https://github.com/ziuo486/ziuo.github.io` 在页面与自动生成的简历 / vCard 中统一使用。
+- **联系方式**：邮箱 `2822563319@qq.com`、GitHub `https://github.com/ziuo225/ziuo.github.io` 在页面与自动生成的简历 / vCard 中统一使用。
 - **不会上传的数据**：表单信件只在本机生成并复制，不上传任何服务器；笔记、任务、灵感、待办、快照与桌面文件全部保存在当前浏览器的 `localStorage` + `IndexedDB`，不会离开设备（除非你主动导出备份）。
 - **页面可能发起的外部请求**（仅在用到对应功能时；跨域请求均 `credentials: 'omit'`、`referrerPolicy: 'no-referrer'`）：
 

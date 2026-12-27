@@ -4,8 +4,8 @@
      Data
      ========================================================= */
   const EMAIL = '2822563319@qq.com';
-  const GITHUB_URL = 'https://github.com/ziuo486/ziuo.github.io';
-  const SITE_URL = 'https://ziuo486.github.io/';
+  const GITHUB_URL = 'https://github.com/ziuo225/ziuo.github.io';
+  const SITE_URL = 'https://ziuo225.github.io/ziuo.github.io/';
   const ACCOUNT_PASSWORD = 'zjs2026';
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const $ = (selector, root) => (root || document).querySelector(selector);
@@ -559,14 +559,14 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
             </div>
             <div class="hr-chip">
               ${icon('github')}
-              <b><em>GITHUB</em><span>ziuo486/ziuo.github.io</span></b>
+              <b><em>GITHUB</em><span>ziuo225/ziuo.github.io</span></b>
               <button class="hr-chip-copy" type="button" data-action="copy-github-url" title="复制仓库地址">复制</button>
               <a class="hr-chip-copy" href="${GITHUB_URL}" target="_blank" rel="noopener">打开</a>
             </div>
           </div>
           <div class="about-meta">
             <div class="about-socials">
-              <a class="social-btn" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub · ziuo486/ziuo.github.io">${icon('github')}</a>
+              <a class="social-btn" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub · ziuo225/ziuo.github.io">${icon('github')}</a>
               <a class="social-btn" href="mailto:${EMAIL}" aria-label="发送邮件" title="发邮件 · ${EMAIL}">${icon('mail')}</a>
             </div>
           </div>
@@ -1101,7 +1101,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
               <a class="btn btn-glass btn-sm" href="${GITHUB_URL}" target="_blank" rel="noopener">${icon('github')}<span>GitHub 仓库</span></a>
               <button class="btn btn-glass btn-sm" type="button" data-open="contact">${icon('mail')}<span>联系我</span></button>
             </div>
-            <p class="sys-foot">这是一个用 HTML、CSS 与原生 JavaScript 手写的单文件个人空间，没有使用任何框架。桌面、窗口管理、贴靠布局、开始菜单、命令面板与终端都是真实可交互的；源码公开在 <a href="${GITHUB_URL}" target="_blank" rel="noopener">github.com/ziuo486/ziuo.github.io</a>，联系邮箱 <a href="mailto:${EMAIL}">${EMAIL}</a>。</p>
+            <p class="sys-foot">这是一个用 HTML、CSS 与原生 JavaScript 手写的单文件个人空间，没有使用任何框架。桌面、窗口管理、贴靠布局、开始菜单、命令面板与终端都是真实可交互的；源码公开在 <a href="${GITHUB_URL}" target="_blank" rel="noopener">github.com/ziuo225/ziuo.github.io</a>，联系邮箱 <a href="mailto:${EMAIL}">${EMAIL}</a>。</p>
           </div>
         </section>
       </div>
@@ -1882,7 +1882,7 @@ for (let i = 0; i < miTimes.length && minutely.length < 8; i++) {
         <h3>源码与近况都在 GitHub</h3>
         <p>这个个人空间的全部源码、提交记录与后续更新都公开在 GitHub 仓库里。欢迎来看、来 Star，或者提一个 Issue 告诉我哪里还能更好。</p>
         <div class="bw-ct-socials">
-          <button type="button" data-bw-ext="${GITHUB_URL}">${icon('github')}<span>ziuo486/ziuo.github.io</span>${icon('arrow-up-right')}</button>
+          <button type="button" data-bw-ext="${GITHUB_URL}">${icon('github')}<span>ziuo225/ziuo.github.io</span>${icon('arrow-up-right')}</button>
         </div>
         <button class="btn btn-glass btn-sm bw-ct-cta" type="button" data-bw-open-app="contact">${icon('message')}<span>打开完整联系表单</span></button>
       </div>

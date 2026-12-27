@@ -1410,7 +1410,7 @@
     const updated = '2026-12-27';
     const out = [];
     out.push('# 朱嘉硕 · 个人简历（网页版摘要）', '');
-    out.push('> 本文件由个人空间 ziuo486.github.io 根据站内真实内容自动生成 · 更新于 ' + updated, '');
+    out.push('> 本文件由个人空间 ziuo225.github.io/ziuo.github.io 根据站内真实内容自动生成 · 更新于 ' + updated, '');
     out.push('## 联系方式');
     out.push('- 邮箱：' + EMAIL);
     out.push('- GitHub 仓库：' + GITHUB_URL);
@@ -1582,7 +1582,7 @@
       if (btn && btn.dataset.busy === '1') return;
       if (btn) { btn.dataset.busy = '1'; btn.disabled = true; }
       showToast('正在向 GitHub 查询最新提交…', 2200, 'refresh', { force: true });
-      fetch('https://api.github.com/repos/ziuo486/ziuo.github.io/commits?per_page=1', { headers: { Accept: 'application/vnd.github+json' } })
+      fetch('https://api.github.com/repos/ziuo225/ziuo.github.io/commits?per_page=1', { headers: { Accept: 'application/vnd.github+json' } })
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then((list) => {
           const c = Array.isArray(list) && list[0];
@@ -1593,7 +1593,7 @@
           const when = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())} ${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`;
           const line = `最新提交 ${sha} · ${when} · ${msg}`;
           showToast('已连接 GitHub · ' + line, 4400, 'check', { force: true });
-          try { pushNotification({ title: 'GitHub 仓库近况', body: 'ziuo486/ziuo.github.io · ' + line, icon: 'cloud', tone: 'paper', app: 'system' }); } catch (err) {}
+          try { pushNotification({ title: 'GitHub 仓库近况', body: 'ziuo225/ziuo.github.io · ' + line, icon: 'cloud', tone: 'paper', app: 'system' }); } catch (err) {}
         })
         .catch((err) => {
           showToast('暂时无法连接 GitHub API（' + ((err && err.message) || '网络受限') + '），可稍后重试或直接打开仓库', 3600, 'info', { force: true });
