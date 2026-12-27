@@ -1,0 +1,19 @@
+{
+  "name": "朱嘉硕",
+  "englishName": "Zhu Jiashuo",
+  "siteTitle": "朱嘉硕 · 个人空间｜Windows 11 桌面",
+  "url": "https://ziuo486.github.io/",
+  "repo": "https://github.com/ziuo486/ziuo.github.io",
+  "email": "2822563319@qq.com",
+  "demoPassword": "zjs2026",
+  "buildDate": "2026.12.27",
+  "language": "zh-CN",
+  "externalServices": [
+    "api.open-meteo.com",
+    "air-quality-api.open-meteo.com",
+    "ipapi.is",
+    "ipwho.is",
+    "api.bigdatacloud.net",
+    "api.github.com"
+  ]
+}

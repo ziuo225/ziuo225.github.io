@@ -1,0 +1,24 @@
+{
+  "name": "zjs-os-11-portfolio",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "朱嘉硕的个人空间 · ZJS OS 11：Windows 11 风格的黑白灰个人作品集，单文件离线可运行。",
+  "homepage": "https://ziuo486.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ziuo486/ziuo.github.io"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --verify && node scripts/check.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "npm run check"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "朱嘉硕 · 个人空间｜ZJS OS 11",
+  "short_name": "ZJS OS 11",
+  "description": "以 Windows 11 桌面为灵感的黑白灰液态玻璃作品集，7 件作品都能直接打开体验。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef0f2",
+  "theme_color": "#eceef1",
+  "categories": ["portfolio", "productivity", "design"],
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "作品集", "short_name": "作品集", "url": "./#works", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Morrow 轻天气", "short_name": "天气", "url": "./#project/morrow", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "联系我", "short_name": "联系", "url": "./#contact", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

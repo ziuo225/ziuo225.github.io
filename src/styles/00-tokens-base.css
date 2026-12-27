@@ -1,0 +1,229 @@
+/* 自托管可变字体：仅拉丁子集 24KB，中文回退系统字体，页面加载不再请求第三方字体 CDN */
+@font-face{font-family:"Manrope";src:url("assets/fonts/manrope-latin-var.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+/* =========================================================
+   00 · Tokens — Monochrome Fluent Glass
+   ========================================================= */
+:root{
+  --font:"Manrope","Segoe UI Variable Display","Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+  --num:"Manrope","Segoe UI Variable Display","Segoe UI",sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono","SF Mono",ui-monospace,"Manrope",monospace;
+
+  --bg:#eef0f2;
+  --bg-2:#f7f8f9;
+  --text:#0a0b0d;
+  --text-2:#484d55;
+  --text-3:#62676f;
+  --text-4:#666b73;
+  --line:rgba(10,11,13,.085);
+  --line-2:rgba(10,11,13,.13);
+
+  /* 语义层级：窗口 < 任务栏/访客条 < 菜单/浮层 < 吐司 < 演示/锁屏 */
+  --z-window:6;
+  --z-bar:60;
+  --z-guest:86;
+  --z-menu:90;
+  --z-pop:110;
+  --z-toast:120;
+  --z-stage:130;
+  --z-lock:200;
+
+  --glass:rgba(250,251,252,.42);
+  --glass-2:rgba(249,250,251,.70);
+  --glass-3:rgba(252,252,253,.78);
+  --glass-4:rgba(255,255,255,.86);
+  --glass-6:rgba(255,255,255,.94);
+  --glass-border:rgba(255,255,255,.66);
+  --glass-inner:rgba(255,255,255,.62);
+  --card:rgba(255,255,255,.40);
+  --card-2:rgba(255,255,255,.24);
+  --card-line:rgba(255,255,255,.78);
+  --card-line-2:rgba(10,11,13,.07);
+  --pill:rgba(10,11,13,.055);
+  --pill-hover:rgba(10,11,13,.09);
+  --pill-active:rgba(10,11,13,.1);
+  --taskbar-bg:rgba(248,249,250,.46);
+  --tile:linear-gradient(150deg,rgba(255,255,255,.96),rgba(236,238,241,.82));
+  --tile-line:rgba(255,255,255,.9);
+  --tile-shadow:0 6px 14px rgba(10,12,15,.12),inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(10,11,13,.05);
+  --tile-ink:linear-gradient(150deg,#2a2d32 0%,#101114 58%,#060708 100%);
+  --tile-ink-line:rgba(255,255,255,.16);
+  --tile-ink-shadow:0 8px 18px rgba(6,7,9,.28),inset 0 1px 0 rgba(255,255,255,.2);
+
+  --ink:#0c0d0f;
+  --on-ink:#fafaf8;
+  --ink-soft:#1b1d21;
+  --accent-grad:linear-gradient(140deg,#060708 0%,#191b1f 52%,#343840 100%);
+  --accent-grad-hover:linear-gradient(140deg,#131519 0%,#2c3037 52%,#484d56 100%);
+  --accent-shadow:0 12px 26px rgba(8,9,11,.24),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.24);
+  --accent-shadow-hover:0 18px 34px rgba(8,9,11,.3),inset 0 1px 0 rgba(255,255,255,.28);
+
+  --shadow-window:0 38px 96px rgba(9,11,14,.24),0 10px 26px rgba(9,11,14,.11),0 0 0 1px rgba(9,11,14,.075),inset 0 1px 0 rgba(255,255,255,.82);
+  --shadow-window-idle:0 24px 64px rgba(9,11,14,.15),0 6px 16px rgba(9,11,14,.07),0 0 0 1px rgba(9,11,14,.07),inset 0 1px 0 rgba(255,255,255,.7);
+  --shadow-flyout:0 30px 84px rgba(8,10,13,.24),0 8px 22px rgba(8,10,13,.1),0 0 0 1px rgba(8,10,13,.085),inset 0 1px 0 rgba(255,255,255,.86);
+  --shadow-soft:0 12px 32px rgba(9,11,14,.09),inset 0 1px 0 rgba(255,255,255,.76);
+  --shadow-card:0 14px 34px rgba(9,11,14,.08),0 2px 6px rgba(9,11,14,.04),inset 0 1px 0 rgba(255,255,255,.82);
+  --selection:rgba(10,11,13,.16);
+  --tip-bg:rgba(10,11,13,.9);
+  --tip-text:#fbfbfa;
+
+  --wp-glow-1:rgba(255,255,255,.95);
+  --wp-glow-2:rgba(198,203,210,.7);
+  --wp-ring:rgba(255,255,255,.6);
+  --wp-ring-shadow:rgba(10,12,15,.035);
+  --wp-grain-opacity:.035;
+  --wp-vignette:rgba(120,126,134,.16);
+  --rb-1:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.96) 24%,rgba(203,207,214,.72) 48%,rgba(255,255,255,.92) 72%,rgba(255,255,255,0) 100%);
+  --rb-2:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.86) 30%,rgba(190,195,203,.68) 60%,rgba(255,255,255,.9) 82%,rgba(255,255,255,0) 100%);
+  --rb-3:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(176,182,191,.62) 34%,rgba(255,255,255,.82) 64%,rgba(255,255,255,0) 100%);
+
+  --tb-h:54px;
+  --tb-bottom:10px;
+  --tb-space:74px;
+  --radius:12px;
+  --radius-s:8px;
+  --radius-l:16px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-win:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.2,.9,.28,1.08);
+}
+
+html[data-theme="dusk"]{
+  --bg:#07080a;
+  --bg-2:#0e1013;
+  --text:#f4f4f2;
+  --text-2:#b2b5ba;
+  --text-3:#9499a3;
+  --text-4:#8f949e;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.15);
+
+  --glass:rgba(22,24,28,.46);
+  --glass-2:rgba(23,25,29,.72);
+  --glass-3:rgba(28,31,36,.80);
+  --glass-4:rgba(35,38,44,.86);
+  --glass-6:rgba(44,48,55,.94);
+  --glass-border:rgba(255,255,255,.13);
+  --glass-inner:rgba(255,255,255,.09);
+  --card:rgba(255,255,255,.055);
+  --card-2:rgba(255,255,255,.03);
+  --card-line:rgba(255,255,255,.1);
+  --card-line-2:rgba(255,255,255,.08);
+  --pill:rgba(255,255,255,.075);
+  --pill-hover:rgba(255,255,255,.125);
+  --pill-active:rgba(255,255,255,.17);
+  --taskbar-bg:rgba(15,17,20,.52);
+  --tile:linear-gradient(150deg,rgba(74,78,86,.86),rgba(33,36,41,.9));
+  --tile-line:rgba(255,255,255,.17);
+  --tile-shadow:0 8px 18px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.2);
+  --tile-ink:linear-gradient(150deg,#fbfbf9 0%,#dedfe1 56%,#b9bdc4 100%);
+  --tile-ink-line:rgba(255,255,255,.72);
+  --tile-ink-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.9);
+
+  --ink:#f4f4f2;
+  --on-ink:#0b0c0e;
+  --ink-soft:#e4e4e2;
+  --accent-grad:linear-gradient(140deg,#fdfdfc 0%,#dedfe1 54%,#b3b7be 100%);
+  --accent-grad-hover:linear-gradient(140deg,#ffffff 0%,#ececee 54%,#c9ccd1 100%);
+  --accent-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.12);
+  --accent-shadow-hover:0 18px 36px rgba(0,0,0,.5),inset 0 1px 0 #fff;
+
+  --shadow-window:0 42px 110px rgba(0,0,0,.62),0 12px 30px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.085),inset 0 1px 0 rgba(255,255,255,.12);
+  --shadow-window-idle:0 24px 64px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.065),inset 0 1px 0 rgba(255,255,255,.08);
+  --shadow-flyout:0 34px 96px rgba(0,0,0,.66),0 10px 26px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.13);
+  --shadow-soft:0 12px 32px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.09);
+  --shadow-card:0 14px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.09);
+  --selection:rgba(255,255,255,.2);
+  --tip-bg:rgba(245,245,243,.94);
+  --tip-text:#0b0c0e;
+
+  --wp-glow-1:rgba(174,182,194,.2);
+  --wp-glow-2:rgba(90,97,108,.28);
+  --wp-ring:rgba(255,255,255,.075);
+  --wp-ring-shadow:rgba(0,0,0,.25);
+  --wp-grain-opacity:.055;
+  --wp-vignette:rgba(0,0,0,.5);
+  --rb-1:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(188,195,205,.24) 24%,rgba(70,76,86,.24) 48%,rgba(206,212,220,.22) 72%,rgba(255,255,255,0) 100%);
+  --rb-2:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(160,168,180,.18) 30%,rgba(62,68,77,.24) 60%,rgba(196,202,211,.18) 82%,rgba(255,255,255,0) 100%);
+  --rb-3:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(58,64,74,.32) 34%,rgba(172,179,190,.2) 64%,rgba(255,255,255,0) 100%);
+}
+
+/* =========================================================
+   01 · Base
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html{background:#07080a;color-scheme:light}
+html[data-theme="dusk"]{color-scheme:dark}
+body{
+  position:relative;font-family:var(--font);color:var(--text);background:var(--bg);
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+button{border:0;background:none;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+input,textarea{font:inherit;color:inherit;user-select:text}
+h1,h2,h3,h4,p{margin:0}
+i,em{font-style:normal}
+img,svg{display:block}
+::selection{background:var(--selection)}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;display:inline-block}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+:where(.win-body,.exp-main,.set-main,.term-screen,.start-menu,.quick-settings,.notif-center,.widgets-panel)::-webkit-scrollbar{width:10px;height:10px}
+:where(.win-body,.exp-main,.set-main,.term-screen,.start-menu,.quick-settings,.notif-center,.widgets-panel)::-webkit-scrollbar-track{background:transparent}
+:where(.win-body,.exp-main,.set-main,.term-screen,.start-menu,.quick-settings,.notif-center,.widgets-panel)::-webkit-scrollbar-thumb{background:rgba(110,116,126,.34);border-radius:99px;border:3px solid transparent;background-clip:content-box}
+:where(.win-body,.exp-main,.set-main,.term-screen,.start-menu,.quick-settings,.notif-center,.widgets-panel)::-webkit-scrollbar-thumb:hover{background:rgba(110,116,126,.52);background-clip:content-box;border:3px solid transparent}
+html[data-theme="dusk"] :where(.win-body,.exp-main,.set-main,.term-screen,.start-menu,.quick-settings,.notif-center,.widgets-panel)::-webkit-scrollbar-thumb{background:rgba(205,210,220,.3);background-clip:content-box;border:3px solid transparent}
+
+/* =========================================================
+   02 · Wallpaper
+   ========================================================= */
+.wallpaper{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(142deg,#eef0f2 0%,#dfe2e6 36%,#f7f7f6 64%,#e2e5e9 100%);transition:background .8s var(--ease)}
+html[data-theme="dusk"] .wallpaper{background:linear-gradient(145deg,#050608 0%,#101215 38%,#07080a 64%,#111317 100%)}
+.wp{position:absolute;pointer-events:none}
+.wp-glow{border-radius:50%}
+.wp-glow.g1{width:76vw;height:76vw;left:-24vw;top:-38vw;background:radial-gradient(circle,var(--wp-glow-1) 0%,rgba(255,255,255,0) 66%)}
+.wp-glow.g2{width:62vw;height:62vw;right:-18vw;bottom:-34vw;background:radial-gradient(circle,var(--wp-glow-2) 0%,rgba(255,255,255,0) 68%)}
+.wp-ribbon{border-radius:50%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 24%,#000 76%,transparent 100%)}
+.wp-ribbon.r1{width:98vw;height:31vw;left:-18vw;top:8vh;transform:rotate(-17deg);background:var(--rb-1);opacity:.95}
+.wp-ribbon.r2{width:82vw;height:25vw;right:-26vw;top:42vh;transform:rotate(23deg);background:var(--rb-2);opacity:.86}
+.wp-ribbon.r3{width:70vw;height:19vw;left:2vw;bottom:-6vh;transform:rotate(-8deg);background:var(--rb-3);opacity:.8}
+.wp-sheet{left:-10vw;right:-10vw;height:36vh;bottom:-20vh;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.62) 42%,rgba(255,255,255,0));transform:rotate(-3deg)}
+html[data-theme="dusk"] .wp-sheet{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(174,182,194,.1) 42%,rgba(255,255,255,0))}
+.wp-ring{border-radius:50%;border:1px solid var(--wp-ring);box-shadow:0 0 0 1px var(--wp-ring-shadow),inset 0 0 0 1px var(--wp-ring-shadow);opacity:.9}
+.wp-ring.k1{width:58vw;height:58vw;right:-14vw;top:4vh}
+.wp-ring.k2{width:78vw;height:78vw;right:-24vw;top:-6vh;opacity:.6}
+.wp-ring.k3{width:44vw;height:44vw;left:-18vw;bottom:-22vw;opacity:.55}
+.wp-grain{position:absolute;inset:0;width:100%;height:100%;opacity:var(--wp-grain-opacity);pointer-events:none}
+.wp-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 40%,var(--wp-vignette) 112%)}
+
+/* custom wallpaper from an uploaded desktop image */
+.wp-custom{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.035);transition:opacity .7s var(--ease),transform 1.2s var(--ease);will-change:opacity,transform}
+html[data-wp-custom="on"] .wp-custom{opacity:1;transform:none}
+html[data-wp-custom="on"] .wallpaper{background:transparent}
+html[data-wp-custom="on"] .wallpaper > :not(.wp-custom){opacity:0!important;transition:opacity .5s var(--ease)}
+.wp-custom::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 20%,transparent 76%,rgba(0,0,0,.16))}
+
+/* wallpaper variants */
+html[data-wallpaper="silk"] .wp-ribbon.r1{width:104vw;height:22vw;left:-10vw;top:2vh;transform:rotate(-26deg);opacity:1}
+html[data-wallpaper="silk"] .wp-ribbon.r2{width:92vw;height:20vw;right:-24vw;top:38vh;transform:rotate(32deg);opacity:.95}
+html[data-wallpaper="silk"] .wp-ribbon.r3{width:64vw;height:14vw;left:16vw;bottom:2vh;transform:rotate(-13deg)}
+html[data-wallpaper="silk"] .wp-ring.k1{right:-22vw;top:20vh}
+html[data-wallpaper="silk"] .wp-ring.k2{right:-34vw;top:8vh}
+html[data-wallpaper="dune"] .wp-ribbon.r1{width:130vw;height:36vw;left:-16vw;top:46vh;transform:rotate(-6deg);opacity:.95}
+html[data-wallpaper="dune"] .wp-ribbon.r2{width:116vw;height:30vw;right:-20vw;top:66vh;transform:rotate(5deg);opacity:.8}
+html[data-wallpaper="dune"] .wp-ribbon.r3{width:90vw;height:18vw;left:8vw;bottom:24vh;transform:rotate(-3deg);opacity:.66}
+html[data-wallpaper="dune"] .wp-ring{opacity:.38}
+html[data-wallpaper="minimal"] .wp-ribbon{opacity:.32}
+html[data-wallpaper="minimal"] .wp-ribbon.r3{opacity:.18}
+html[data-wallpaper="minimal"] .wp-ring{opacity:.32}
+html[data-wallpaper="minimal"] .wp-glow.g1{opacity:.72}
+
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+
+/* glass off (accessibility / performance) */
+html[data-glass="off"]{--glass:rgba(245,246,248,.98);--glass-2:#f4f5f7;--glass-3:#fafafa;--glass-4:#ffffff;--glass-border:rgba(10,11,13,.1);--taskbar-bg:#f6f7f8}
+html[data-glass="off"][data-theme="dusk"]{--glass:rgba(18,20,23,.98);--glass-2:#15171b;--glass-3:#1c1f24;--glass-4:#22252b;--glass-border:rgba(255,255,255,.13);--taskbar-bg:#131518}
+html[data-glass="off"] :where(.window,.taskbar,.flyout,.context-menu,.snap-flyout,.toast){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+

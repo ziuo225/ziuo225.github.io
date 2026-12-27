@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*?guest=1
+
+Sitemap: https://ziuo486.github.io/sitemap.xml
