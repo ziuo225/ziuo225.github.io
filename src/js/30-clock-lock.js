@@ -645,10 +645,6 @@
   let lockRevealDoneTimer = 0;
   let lockPipResetTimer = 0;
 
-  function setLockPipText(text) {
-    const lab = $('#lockPipText');
-    if (lab) lab.textContent = text;
-  }
   function resetLockPipState() {
     clearTimeout(lockPipResetTimer);
     lockPipResetTimer = 0;
@@ -657,7 +653,6 @@
       row.classList.remove('is-error', 'is-ok');
       row.querySelectorAll('i').forEach((pip) => pip.classList.remove('on', 'err'));
     }
-    setLockPipText('输入密码');
   }
   function syncLockPips(pop) {
     const row = $('#lockPips'), input = $('#lockPassword');
@@ -676,7 +671,6 @@
         try { pip.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 200, easing: 'ease-out' }); } catch (err) {}
       }
     });
-    setLockPipText('输入密码');
   }
   function clearLockError() {
     const lock = $('#lockScreen');
@@ -738,7 +732,6 @@
     row.classList.remove('is-error');
     row.classList.add('is-ok');
     pips.forEach((pip) => { pip.classList.remove('err'); pip.classList.add('on'); });
-    setLockPipText('验证通过');
     if (dawnMotion()) {
       pips.forEach((pip, idx) => {
         try { pip.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-8px) scale(1.22)' }, { transform: 'translateY(0) scale(1)' }], { duration: 420, delay: idx * 50, easing: 'ease-out' }); } catch (err) {}
@@ -780,11 +773,15 @@
     if (os) os.setAttribute('inert', '');
     document.documentElement.classList.add('lock-open');
     dawnPadlock(false);
-    setTimeout(() => {
-      if (!lock.classList.contains('is-open') || lock.classList.contains('is-leaving')) return;
-      const inp = $('#lockPassword');
-      if (inp) { try { inp.focus({ preventScroll: true }); } catch (err2) {} }
-    }, 160);
+    /* 开机首次进入先经过启动层：延迟聚焦，手机端不自动弹键盘遮挡锁屏 */
+    const focusDelay = reason === 'boot' ? 1150 : 160;
+    if (!(reason === 'boot' && isMobile())) {
+      setTimeout(() => {
+        if (!lock.classList.contains('is-open') || lock.classList.contains('is-leaving')) return;
+        const inp = $('#lockPassword');
+        if (inp) { try { inp.focus({ preventScroll: true }); } catch (err2) {} }
+      }, focusDelay);
+    }
   }
   function lockDesktop(reason) { openLockScreen(reason || 'lock'); }
   function closeLockScreen(opts) {
@@ -855,14 +852,12 @@
       row.classList.remove('is-ok');
       if (hadDots) {
         pips.forEach((p) => { if (p.classList.contains('on')) p.classList.add('err'); });
-        setLockPipText('请重试');
         if (dawnMotion()) {
           row.classList.remove('is-error'); void row.offsetWidth; row.classList.add('is-error');
           clearTimeout(lockPipResetTimer);
           lockPipResetTimer = setTimeout(() => {
             row.classList.remove('is-error');
             pips.forEach((p) => p.classList.remove('err', 'on'));
-            setLockPipText('输入密码');
           }, 560);
         } else {
           pips.forEach((p) => p.classList.remove('err', 'on'));

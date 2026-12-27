@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-wallpaper="fog" data-motion="on" data-glass="on">
+<html lang="zh-CN" data-theme="light" data-wallpaper="fog" data-motion="on" data-glass="on" class="is-booting" style="background:#050608">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -87,7 +87,8 @@
   Lock screen: "PIN Entry" (pin-entry) password pips, wrong-code shake and unlock bounce; "Eye Reveal" (eye-reveal)
   password visibility eye; unlock curtain, icon pop and window pop share the DawnUI spring language.
   New in this pass: "Forecast Band" (forecast-band) → Morrow 3/7/14-day temperature band; "Snap Stack" (spring-order) →
-  Flow task drag-to-reorder with spring give-way; "Colour Wheel" (colour-wheel) → Paint hue ring & saturation/brightness picker.
+  Flow task drag-to-reorder with spring give-way; "Colour Wheel" (colour-wheel) → Paint hue ring & saturation/brightness picker;
+  Boot splash: "Blocks Scale" (blocks-scale) four-block clockwise breathing mark + "Progress Bar" (progress-bar) two-stroke indeterminate bar.
   Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
   License: PolyForm-Noncommercial-1.0.0 — https://mcp.csuyincs.dpdns.org/LICENSE.md
 -->
@@ -98,6 +99,7 @@ if(p.theme==='dusk'||p.theme==='light')d.dataset.theme=p.theme;else d.dataset.th
 if(p.wallpaper==='fog'||p.wallpaper==='silk'||p.wallpaper==='dune'||p.wallpaper==='minimal')d.dataset.wallpaper=p.wallpaper;
 if(typeof p.motion==='boolean')d.dataset.motion=p.motion?'on':'off';
 if(typeof p.glass==='boolean')d.dataset.glass=p.glass?'on':'off';
+d.dataset.lang=p.lang==='en'?'en':'zh';
 if(p.iconSize==='lg'||p.iconSize==='md'||p.iconSize==='sm')d.dataset.iconSize=p.iconSize;
 if(typeof p.taskbarTransparency==='number'&&isFinite(p.taskbarTransparency)){var t=Math.max(0,Math.min(100,Math.round(p.taskbarTransparency))),rgb=d.dataset.theme==='dusk'?'15,17,20':'248,249,250';d.style.setProperty('--taskbar-user-bg','rgba('+rgb+','+((100-t)/100).toFixed(3)+')');d.dataset.tbCustom='on';}
 if(p.icons===false)d.classList.add('focus-mode');
@@ -109,10 +111,23 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&d.dataset.theme==
 </style>
 </head>
 <body>
+<!-- ===== Boot splash · 类 Windows 启动加载（DawnUI Blocks Scale + Progress Bar 改编） ===== -->
+<div class="boot-screen" id="bootScreen" role="status" aria-live="polite" aria-label="ZIUO OS 11 正在启动">
+  <div class="boot-core">
+    <div class="boot-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="boot-brand">
+      <b>ZIUO OS 11</b>
+      <span class="boot-status"><span class="bs-zh">正在启动</span><span class="bs-en">Starting up</span><span class="boot-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>
+    </div>
+    <div class="boot-track" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div class="boot-foot" aria-hidden="true"><span>ZIUO-SURFACE</span><i></i><span>Build 2026.12.27</span></div>
+</div>
 <a class="skip-link" href="#desktop" id="skipLink">跳到桌面主要内容</a>
 
 <!-- ===== No-JS fallback / 静态简介：无脚本环境与搜索引擎也能读到真实信息 ===== -->
 <noscript>
+  <style>.boot-screen{display:none!important}</style>
   <div class="noscript-card" role="note">
     <span class="noscript-mark" aria-hidden="true">Z</span>
     <b>朱嘉硕 · 个人空间（ZIUO OS 11）</b>
@@ -370,7 +385,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&d.dataset.theme==
 
     <!-- Task View backdrop (sits under windows, above desktop) -->
     <div class="taskview-backdrop" id="taskviewBackdrop" aria-hidden="true">
-      <div class="tv-head"><b><svg class="ico" aria-hidden="true"><use href="#i-taskview"/></svg>任务视图</b><i></i><span>点击任意窗口切换 · Esc 退出</span></div>
+      <div class="tv-head"><b><svg class="ico" aria-hidden="true"><use href="#i-taskview"/></svg>任务视图</b><i></i><span>点击窗口切换 · 右上角 × 可关闭 · Esc 退出</span></div>
     </div>
 
     <!-- Windows are rendered here by JS -->
@@ -925,13 +940,15 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&d.dataset.theme==
       <small class="lock-sub">演示锁屏 · 本机入口</small>
       <form class="lock-form" id="lockForm" novalidate>
         <div class="lock-field">
-          <input type="password" id="lockPassword" name="password" placeholder="输入密码" autocomplete="current-password" aria-label="账号密码" autocapitalize="off" spellcheck="false">
+          <div class="lock-input-wrap">
+            <input type="password" id="lockPassword" name="password" placeholder="输入密码" autocomplete="current-password" aria-label="账号密码" autocapitalize="off" spellcheck="false">
+            <div class="lock-pips" id="lockPips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
           <button class="lock-eye" id="lockEye" type="button" aria-label="显示密码" aria-pressed="false" title="显示密码">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="lock-eye-slash" d="M4 4l16 16"/></svg>
           </button>
           <button class="lock-submit" id="lockSubmit" type="submit" aria-label="登录账号" title="登录账号"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
         </div>
-        <div class="lock-pips" id="lockPips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="lock-pip-lab" id="lockPipText">输入密码</span></div>
         <p class="lock-err" id="lockError" role="alert" hidden></p>
       </form>
       <button class="lock-guest" id="lockGuestBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>访客体验</span><small>7 件作品可直接体验</small></button>
@@ -961,6 +978,34 @@ var m=document.querySelector('meta[name="theme-color"]');if(m&&d.dataset.theme==
 
 <script>(() => {
 /*__SCRIPTS__*/
+</script>
+<script>
+/* 启动兜底（ES5）：主脚本异常或设备过慢时，避免启动层永久遮挡锁屏/桌面 */
+(function () {
+  var root = document.documentElement;
+  function reveal() {
+    if (!root.classList.contains('is-booting')) return;
+    if (!root.classList.contains('guest-mode')) {
+      var lock = document.getElementById('lockScreen');
+      if (lock) { lock.classList.add('is-open'); lock.setAttribute('aria-hidden', 'false'); }
+      var os = document.getElementById('os');
+      if (os && os.setAttribute) { try { os.setAttribute('inert', ''); } catch (e) {} }
+      root.classList.add('lock-open');
+    }
+    root.classList.add('app-ready', 'boot-ready', 'boot-done', 'boot-fallback');
+    root.classList.remove('is-booting', 'is-unlocking');
+    var boot = document.getElementById('bootScreen');
+    if (boot) boot.setAttribute('aria-hidden', 'true');
+  }
+  var timer = setTimeout(reveal, 15000);
+  window.addEventListener('error', function (e) {
+    if (e && e.target && e.target !== window) return;
+    setTimeout(reveal, 60);
+  }, true);
+  var watch = setInterval(function () {
+    if (!root.classList.contains('is-booting')) { clearTimeout(timer); clearInterval(watch); }
+  }, 400);
+})();
 </script>
 <!-- 整屏亮度遮罩（快速设置里的亮度滑杆控制其不透明度） -->
 <div class="screen-dim" id="screenDim" aria-hidden="true"></div>

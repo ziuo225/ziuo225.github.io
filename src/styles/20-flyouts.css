@@ -361,9 +361,14 @@ html[data-glass="off"] .lock-screen.has-lock-bg .lock-panel,html[data-glass="off
 .lock-field{display:flex;align-items:center;gap:3px;width:100%;height:48px;padding:0 5px 0 17px;border-radius:999px;background:var(--lk-field);border:1px solid var(--lk-field-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;cursor:text}
 html[data-theme="dusk"] .lock-field{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .lock-field:focus-within{background:var(--lk-field-focus);border-color:var(--lk-ink-3);box-shadow:0 0 0 4px var(--lk-field-ring),inset 0 1px 0 rgba(255,255,255,.35)}
-.lock-field input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--lk-ink);font:550 14px/1 var(--font);letter-spacing:.03em}
+.lock-input-wrap{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:center}
+.lock-field input{flex:1;min-width:0;width:100%;height:100%;background:none;border:0;outline:none;color:var(--lk-ink);caret-color:var(--lk-ink);font:550 14px/1 var(--font);letter-spacing:.03em}
 .lock-field input::placeholder{color:var(--lk-ink-3);font-weight:500}
 .lock-field input:-webkit-autofill{-webkit-text-fill-color:var(--lk-ink);-webkit-box-shadow:0 0 0 100px var(--lk-field-solid,#edf0f3) inset;caret-color:var(--lk-ink)}
+/* 隐藏密码时：输入框内的系统圆点不再显示，由下方密码点动画直接覆盖在输入区；点小眼睛切换明文时仍正常显示 */
+.lock-field input[type="password"]{color:transparent!important;caret-color:var(--lk-ink)!important}
+.lock-field input[type="password"]:not(:placeholder-shown){caret-color:transparent!important}
+.lock-field input[type="password"]:-webkit-autofill{-webkit-text-fill-color:transparent!important}
 .lock-eye{width:32px;height:32px;flex-shrink:0;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--lk-ink-2);cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s var(--ease)}
 .lock-eye:hover{background:var(--lk-hover);color:var(--lk-ink)}
 .lock-eye:active{transform:scale(.92)}
@@ -381,15 +386,14 @@ html[data-theme="dusk"] .lock-field{box-shadow:inset 0 1px 0 rgba(255,255,255,.0
 .lock-submit.is-success .ico{animation:lockCheckPop .42s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes lockCheckPop{0%{transform:scale(.3);opacity:0}62%{transform:scale(1.22);opacity:1}100%{transform:scale(1);opacity:1}}
 .lock-field.is-error{border-color:var(--lk-err-border);background:var(--lk-err-bg)}
-.lock-pips{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:22px;margin-top:11px;color:var(--lk-ink-3)}
+.lock-input-wrap .lock-pips{position:absolute;left:0;top:50%;z-index:1;display:flex;align-items:center;gap:8px;height:18px;transform:translateY(-50%);color:var(--lk-ink-3);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s ease}
+.lock-field input:not(:placeholder-shown)[type="password"]+.lock-pips,.lock-pips.is-error{opacity:1;visibility:visible}
+.lock-field.is-error input::placeholder{color:transparent!important}
 .lock-pips i{width:8px;height:8px;flex-shrink:0;border-radius:50%;box-shadow:inset 0 0 0 1.4px var(--lk-pip);transition:background .2s ease,box-shadow .2s ease}
 .lock-pips i.on{background:var(--lk-ink);box-shadow:none}
 .lock-pips i.err{background:var(--lk-err-dot);box-shadow:none}
 .lock-pips.is-error{animation:lockPinShake .42s cubic-bezier(.36,.07,.19,.97) both}
-@keyframes lockPinShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}38%{transform:translateX(7px)}58%{transform:translateX(-5px)}78%{transform:translateX(3px)}}
-.lock-pip-lab{margin-left:5px;font-size:10px;font-weight:650;letter-spacing:.1em;color:var(--lk-ink-3);min-width:44px;text-align:left}
-.lock-pips.is-ok i{background:var(--lk-ink);box-shadow:none}
-.lock-pips.is-ok .lock-pip-lab{color:var(--lk-ink-2)}
+@keyframes lockPinShake{0%,100%{transform:translateY(-50%) translateX(0)}18%{transform:translateY(-50%) translateX(-8px)}38%{transform:translateY(-50%) translateX(7px)}58%{transform:translateY(-50%) translateX(-5px)}78%{transform:translateY(-50%) translateX(3px)}}
 .lock-err{margin:7px 0 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--lk-err);letter-spacing:.01em}
 .lock-err[hidden]{display:none}
 .lock-guest{width:100%;height:40px;margin-top:9px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;border:1px solid var(--lk-chip-border);background:var(--lk-chip);color:var(--lk-ink);font:600 12.5px/1 var(--font);letter-spacing:.01em;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s var(--ease)}
@@ -481,7 +485,7 @@ html[data-motion="off"] .lock-screen.is-leaving,html[data-motion="off"].is-unloc
   .lock-name{margin-top:6px;font-size:17px}
   .lock-form{margin-top:10px}
   .lock-field{height:44px}
-  .lock-pips{margin-top:8px;height:20px}
+  .lock-input-wrap .lock-pips{gap:6px}
   .lock-guest{height:36px;margin-top:7px}
 }
 /* 设置 · 锁屏壁纸 */

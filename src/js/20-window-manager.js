@@ -142,7 +142,8 @@
         </div>
       </header>
       <div class="win-body">${def.render(win)}</div>
-      <div class="win-resizers" aria-hidden="true">${['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map((dir) => `<span class="win-rz" data-dir="${dir}"></span>`).join('')}</div>`;
+      <div class="win-resizers" aria-hidden="true">${['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map((dir) => `<span class="win-rz" data-dir="${dir}"></span>`).join('')}</div>
+      <button class="tv-win-close" type="button" data-tv-close aria-label="关闭窗口" title="关闭窗口">${icon('close')}</button>`;
     record.el = win;
     record.openedAt = Number(record.openedAt) || Date.now();
     record.openedMobile = isMobile();
@@ -354,10 +355,10 @@
     win._cleanup = null;
     try { fn(); } catch (err) {}
   }
-  function closeWindow(id) {
+  function closeWindow(id, opts) {
     const rec = state.windows.get(id);
     if (!rec || !rec.el) return;
-    if (state.taskView) closeTaskView();
+    if (state.taskView && !(opts && opts.keepTaskView)) closeTaskView();
     const win = rec.el;
     if (win.classList.contains('is-closing')) return;
     if (id === 'recycle') state.recycleConfirm = null;
@@ -376,7 +377,7 @@
       win.remove();
       if (state.windows.get(id) === rec) state.windows.delete(id);
       refreshSeamHandles();
-      if (state.activeId === null) {
+      if (state.activeId === null && !state.taskView) {
         const next = topVisibleWindow();
         if (next) focusWindow(next.id);
       }
@@ -837,6 +838,72 @@
     }
     return slots;
   }
+  function layoutTaskView(tv) {
+    if (!tv || state.taskView !== tv) return;
+    const recs = [];
+    tv.recs.forEach((meta, id) => {
+      const rec = state.windows.get(id);
+      if (rec && rec.el && rec.el.isConnected && !rec.el.classList.contains('is-closing')) recs.push(rec);
+    });
+    if (!recs.length) return;
+    const slots = computeTaskViewSlots(recs.length);
+    recs.forEach((rec, i) => {
+      const win = rec.el, meta = tv.recs.get(rec.id), slot = slots[i], r = meta.rect;
+      const s = Math.max(0.001, Math.min(slot.w / r.w, slot.h / r.h, 1));
+      const cw = r.w * s, ch = r.h * s;
+      /* Origin stays 50% 50% (same as normal windows) so entering/leaving Task View never snaps. */
+      const tx = slot.x + (slot.w - cw) / 2 - (r.x + r.w * (1 - s) / 2);
+      const ty = slot.y + (slot.h - ch) / 2 - (r.y + r.h * (1 - s) / 2);
+      win.style.transform = `translate3d(${Math.round(tx)}px,${Math.round(ty)}px,0) scale(${s.toFixed(4)})`;
+      /* Counter-scale the close button so it stays a crisp, constant-size hit target on the scaled card */
+      win.style.setProperty('--tv-inv', (1 / s).toFixed(4));
+      win.style.setProperty('--tv-off', (8 / s).toFixed(1) + 'px');
+    });
+  }
+  function closeTaskViewWindow(id) {
+    const tv = state.taskView;
+    if (!tv || !id) return;
+    const rec = state.windows.get(id);
+    const meta = tv.recs.get(id);
+    if (!rec || !rec.el) {
+      tv.recs.delete(id);
+      if (tv.recs.size) layoutTaskView(tv); else closeTaskView();
+      return;
+    }
+    const win = rec.el;
+    if (win.classList.contains('is-closing')) return;
+    const keepTransform = win.style.transform;
+    tv.recs.delete(id);
+    if (meta) {
+      if (meta.body) meta.body.inert = false;
+      if (meta.controls) meta.controls.inert = false;
+      win.setAttribute('tabindex', meta.prevTab == null ? '-1' : meta.prevTab);
+    }
+    win.classList.remove('is-taskview');
+    win.style.removeProperty('--tv-inv');
+    win.style.removeProperty('--tv-off');
+    closeWindow(id, { keepTaskView: true });
+    if (win.isConnected) {
+      /* Fade out in place at the Task View card position instead of snapping back to the original rect */
+      win.style.transform = keepTransform;
+      win.style.visibility = 'visible';
+      win.style.opacity = '1';
+      void win.offsetWidth;
+      win.style.opacity = '0';
+    }
+    if (!tv.recs.size) { closeTaskView(); return; }
+    layoutTaskView(tv);
+    state.activeId = null;
+    updateTaskbar();
+    const firstId = tv.recs.keys().next().value;
+    setTimeout(() => {
+      if (state.taskView !== tv) return;
+      const firstRec = state.windows.get(firstId);
+      if (firstRec && firstRec.el && firstRec.el.classList.contains('is-taskview')) {
+        try { firstRec.el.focus({ preventScroll: true }); } catch (err) {}
+      }
+    }, 60);
+  }
   function openTaskView() {
     if (state.taskView) return;
     if (isMobile()) { showToast('任务视图在桌面端可用', 1800, 'layout'); return; }
@@ -884,16 +951,7 @@
     refreshSeamHandles();
     /* Flush layout so each window animates from its real position into its card slot */
     void backdrop.offsetWidth;
-    const slots = computeTaskViewSlots(recs.length);
-    recs.forEach((rec, i) => {
-      const win = rec.el, meta = tv.recs.get(rec.id), slot = slots[i], r = meta.rect;
-      const s = Math.min(slot.w / r.w, slot.h / r.h, 1);
-      const cw = r.w * s, ch = r.h * s;
-      /* Origin stays 50% 50% (same as normal windows) so entering/leaving Task View never snaps. */
-      const tx = slot.x + (slot.w - cw) / 2 - (r.x + r.w * (1 - s) / 2);
-      const ty = slot.y + (slot.h - ch) / 2 - (r.y + r.h * (1 - s) / 2);
-      win.style.transform = `translate3d(${Math.round(tx)}px,${Math.round(ty)}px,0) scale(${s.toFixed(4)})`;
-    });
+    layoutTaskView(tv);
     const firstWin = recs[0] && recs[0].el;
     if (firstWin) setTimeout(() => {
       if (state.taskView === tv && firstWin.isConnected) { try { firstWin.focus({ preventScroll: true }); } catch (err) {} }
@@ -912,6 +970,8 @@
         const win = rec.el;
         win.classList.remove('is-taskview');
         win.style.transform = '';
+        win.style.removeProperty('--tv-inv');
+        win.style.removeProperty('--tv-off');
         if (meta.body) meta.body.inert = false;
         if (meta.controls) meta.controls.inert = false;
         win.setAttribute('tabindex', meta.prevTab == null ? '-1' : meta.prevTab);

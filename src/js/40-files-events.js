@@ -1795,6 +1795,13 @@
       const t = e.target instanceof Element ? e.target : null;
       if (!t) return;
       if (t.closest('#taskViewBtn')) { e.preventDefault(); e.stopPropagation(); closeTaskView(); return; }
+      const tvClose = t.closest('[data-tv-close]');
+      if (tvClose) {
+        e.preventDefault(); e.stopPropagation();
+        const tvWin = tvClose.closest('.window.is-taskview');
+        if (tvWin) closeTaskViewWindow(tvWin.dataset.winId);
+        return;
+      }
       const winEl = t.closest('.window');
       if (winEl) { e.preventDefault(); e.stopPropagation(); selectTaskViewWindow(winEl.dataset.winId); return; }
       if (t.closest('#taskviewBackdrop')) { e.preventDefault(); e.stopPropagation(); closeTaskView(); return; }
@@ -2041,7 +2048,11 @@
           if (state.taskView && state.taskView.recs) {
             state.taskView.recs.forEach((meta, wid) => {
               const rec = state.windows.get(wid);
-              if (rec && rec.el && rec.el.classList.contains('is-taskview')) tvList.push(rec.el);
+              if (rec && rec.el && rec.el.classList.contains('is-taskview')) {
+                tvList.push(rec.el);
+                const closeBtn = rec.el.querySelector('[data-tv-close]');
+                if (closeBtn) tvList.push(closeBtn);
+              }
             });
           }
           if (tvList.length) {
@@ -2053,8 +2064,19 @@
           return;
         }
         if (key === 'Enter' || key === ' ') {
+          const tvCloseBtn = e.target instanceof Element ? e.target.closest('[data-tv-close]') : null;
+          if (tvCloseBtn) {
+            e.preventDefault();
+            const tvWin = tvCloseBtn.closest('.window.is-taskview');
+            if (tvWin) closeTaskViewWindow(tvWin.dataset.winId);
+            return;
+          }
           const tvWin = e.target instanceof Element ? e.target.closest('.window.is-taskview') : null;
           if (tvWin) { e.preventDefault(); selectTaskViewWindow(tvWin.dataset.winId); return; }
+        }
+        if (key === 'Delete' || key === 'Backspace') {
+          const tvWin = e.target instanceof Element && !e.target.closest('[data-tv-close]') ? e.target.closest('.window.is-taskview') : null;
+          if (tvWin) { e.preventDefault(); closeTaskViewWindow(tvWin.dataset.winId); return; }
         }
         if (key === 'F5') e.preventDefault();
         return;

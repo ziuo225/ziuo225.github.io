@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-wallpaper="fog" data-motion="on" data-glass="on">
+<html lang="zh-CN" data-theme="light" data-wallpaper="fog" data-motion="on" data-glass="on" class="is-booting" style="background:#050608">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -87,7 +87,8 @@
   Lock screen: "PIN Entry" (pin-entry) password pips, wrong-code shake and unlock bounce; "Eye Reveal" (eye-reveal)
   password visibility eye; unlock curtain, icon pop and window pop share the DawnUI spring language.
   New in this pass: "Forecast Band" (forecast-band) → Morrow 3/7/14-day temperature band; "Snap Stack" (spring-order) →
-  Flow task drag-to-reorder with spring give-way; "Colour Wheel" (colour-wheel) → Paint hue ring & saturation/brightness picker.
+  Flow task drag-to-reorder with spring give-way; "Colour Wheel" (colour-wheel) → Paint hue ring & saturation/brightness picker;
+  Boot splash: "Blocks Scale" (blocks-scale) four-block clockwise breathing mark + "Progress Bar" (progress-bar) two-stroke indeterminate bar.
   Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
   License: PolyForm-Noncommercial-1.0.0 — https://mcp.csuyincs.dpdns.org/LICENSE.md
 -->
@@ -98,6 +99,7 @@ if(p.theme==='dusk'||p.theme==='light')d.dataset.theme=p.theme;else d.dataset.th
 if(p.wallpaper==='fog'||p.wallpaper==='silk'||p.wallpaper==='dune'||p.wallpaper==='minimal')d.dataset.wallpaper=p.wallpaper;
 if(typeof p.motion==='boolean')d.dataset.motion=p.motion?'on':'off';
 if(typeof p.glass==='boolean')d.dataset.glass=p.glass?'on':'off';
+d.dataset.lang=p.lang==='en'?'en':'zh';
 if(p.iconSize==='lg'||p.iconSize==='md'||p.iconSize==='sm')d.dataset.iconSize=p.iconSize;
 if(typeof p.taskbarTransparency==='number'&&isFinite(p.taskbarTransparency)){var t=Math.max(0,Math.min(100,Math.round(p.taskbarTransparency))),rgb=d.dataset.theme==='dusk'?'15,17,20':'248,249,250';d.style.setProperty('--taskbar-user-bg','rgba('+rgb+','+((100-t)/100).toFixed(3)+')');d.dataset.tbCustom='on';}
 if(p.icons===false)d.classList.add('focus-mode');
@@ -282,6 +284,57 @@ img,svg{display:block}
 :where(.win-body,.exp-main,.set-main,.term-screen,.start-menu,.quick-settings,.notif-center,.widgets-panel)::-webkit-scrollbar-thumb{background:rgba(110,116,126,.34);border-radius:99px;border:3px solid transparent;background-clip:content-box}
 :where(.win-body,.exp-main,.set-main,.term-screen,.start-menu,.quick-settings,.notif-center,.widgets-panel)::-webkit-scrollbar-thumb:hover{background:rgba(110,116,126,.52);background-clip:content-box;border:3px solid transparent}
 html[data-theme="dusk"] :where(.win-body,.exp-main,.set-main,.term-screen,.start-menu,.quick-settings,.notif-center,.widgets-panel)::-webkit-scrollbar-thumb{background:rgba(205,210,220,.3);background-clip:content-box;border:3px solid transparent}
+
+
+/* =========================================================
+   Boot · 首次进入：类 Windows 启动加载（先盖住未初始化的桌面，再揭幕锁屏）
+   DawnUI「Blocks Scale (blocks-scale)」四块顺时针呼吸 +「Progress Bar (progress-bar)」双段进度条
+   ========================================================= */
+.boot-screen{--boot-blk:30px;--boot-gap:6px;--boot-shift:-2.5vh;position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#15181e 0%,#090a0d 48%,#050608 100%);color:#f4f4f2;user-select:none;-webkit-user-select:none;transition:opacity .46s var(--ease),transform .56s var(--ease),visibility 0s linear 0s}
+.boot-screen::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.06),transparent 46%),radial-gradient(ellipse at 50% 112%,rgba(120,136,160,.14),transparent 56%)}
+.boot-screen::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 52%,rgba(0,0,0,.46) 100%)}
+html.is-booting body > :not(.boot-screen):not(script):not(noscript):not(style){visibility:hidden!important;pointer-events:none!important}
+html.is-booting .lock-screen.is-open{transition:none!important}
+html.boot-ready .boot-screen{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.018);transition:opacity .46s var(--ease),transform .56s var(--ease),visibility 0s linear .56s}
+html.boot-fallback .boot-screen{display:none!important}
+.boot-core{display:flex;flex-direction:column;align-items:center;transform:translateY(var(--boot-shift));animation:bootCoreIn .7s var(--ease-win) both}
+.boot-mark{display:grid;grid-template-columns:repeat(2,var(--boot-blk));grid-auto-rows:var(--boot-blk);gap:var(--boot-gap);margin-bottom:clamp(26px,5vh,42px);filter:drop-shadow(0 0 26px rgba(255,255,255,.16))}
+.boot-mark i{display:block;border-radius:4px;background:linear-gradient(145deg,#ffffff 0%,#d7d9dc 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 10px rgba(0,0,0,.34);animation:bootBlk 1.6s infinite ease-in-out;will-change:transform}
+.boot-mark i:nth-child(2){animation-delay:-.4s}
+.boot-mark i:nth-child(3){animation-delay:-1.2s}
+.boot-mark i:nth-child(4){animation-delay:-.8s}
+@keyframes bootBlk{0%,100%{transform:scale(1)}50%{transform:scale(.78)}}
+.boot-brand{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.boot-brand b{font:650 clamp(15px,3.8vw,18px)/1 var(--num);letter-spacing:.24em;text-indent:.24em;color:#f4f4f2}
+.boot-status{display:inline-flex;align-items:center;justify-content:center;min-height:18px;font-size:12px;font-weight:500;letter-spacing:.08em;color:rgba(244,244,242,.56)}
+.boot-status .bs-en{display:none}
+html[data-lang="en"] .boot-status .bs-zh{display:none}
+html[data-lang="en"] .boot-status .bs-en{display:inline}
+.boot-dots{display:inline-flex;margin-left:2px}
+.boot-dots i{width:.42em;text-align:center;font-style:normal;animation:bootDot 1.4s ease-in-out infinite}
+.boot-dots i:nth-child(2){animation-delay:.18s}
+.boot-dots i:nth-child(3){animation-delay:.36s}
+@keyframes bootDot{0%,60%,100%{opacity:.2;transform:translateY(0)}30%{opacity:1;transform:translateY(-1px)}}
+.boot-track{position:relative;width:min(184px,52vw);height:3px;margin-top:clamp(24px,4.6vh,36px);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.13)}
+.boot-track i{position:absolute;inset:0;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.72),#ffffff);transform:translateX(-100%) scaleX(0);transform-origin:0 50%;will-change:transform}
+.boot-track i:first-child{animation:bootBarA 2.1s cubic-bezier(.65,.815,.735,.395) infinite}
+.boot-track i:last-child{animation:bootBarB 2.1s cubic-bezier(.165,.84,.44,1) 1.15s infinite}
+@keyframes bootBarA{0%{transform:translateX(-35%) scaleX(.35)}60%,100%{transform:translateX(100%) scaleX(.9)}}
+@keyframes bootBarB{0%{transform:translateX(-200%) scaleX(2)}60%,100%{transform:translateX(107%) scaleX(.01)}}
+.boot-foot{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:9px;padding:0 20px;font:600 10px/1 var(--num);letter-spacing:.16em;text-transform:uppercase;color:rgba(244,244,242,.3);pointer-events:none}
+.boot-foot i{width:3px;height:3px;border-radius:50%;background:currentColor}
+@keyframes bootCoreIn{from{opacity:0;transform:translateY(calc(var(--boot-shift) + 10px)) scale(.97)}to{opacity:1;transform:translateY(var(--boot-shift)) scale(1)}}
+@media (max-width:720px){.boot-screen{--boot-blk:26px;--boot-gap:5px;--boot-shift:-3vh}.boot-foot{font-size:9px;letter-spacing:.12em}}
+html[data-motion="off"] .boot-core,html[data-motion="off"] .boot-mark i,html[data-motion="off"] .boot-dots i,html[data-motion="off"] .boot-track i{animation:none!important}
+html[data-motion="off"] .boot-track i:first-child{transform:none;opacity:.72}
+html[data-motion="off"] .boot-track i:last-child{display:none}
+@media (prefers-reduced-motion: reduce){
+  .boot-core,.boot-mark i,.boot-dots i,.boot-track i{animation:none!important}
+  .boot-track i:first-child{transform:none;opacity:.72}
+  .boot-track i:last-child{display:none}
+  .boot-screen{transition:opacity .2s linear,visibility 0s linear 0s}
+  html.boot-ready .boot-screen{transform:none;transition:opacity .2s linear,visibility 0s linear .2s}
+}
 
 /* =========================================================
    02 · Wallpaper
@@ -943,9 +996,14 @@ html[data-glass="off"] .lock-screen.has-lock-bg .lock-panel,html[data-glass="off
 .lock-field{display:flex;align-items:center;gap:3px;width:100%;height:48px;padding:0 5px 0 17px;border-radius:999px;background:var(--lk-field);border:1px solid var(--lk-field-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;cursor:text}
 html[data-theme="dusk"] .lock-field{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .lock-field:focus-within{background:var(--lk-field-focus);border-color:var(--lk-ink-3);box-shadow:0 0 0 4px var(--lk-field-ring),inset 0 1px 0 rgba(255,255,255,.35)}
-.lock-field input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--lk-ink);font:550 14px/1 var(--font);letter-spacing:.03em}
+.lock-input-wrap{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:center}
+.lock-field input{flex:1;min-width:0;width:100%;height:100%;background:none;border:0;outline:none;color:var(--lk-ink);caret-color:var(--lk-ink);font:550 14px/1 var(--font);letter-spacing:.03em}
 .lock-field input::placeholder{color:var(--lk-ink-3);font-weight:500}
 .lock-field input:-webkit-autofill{-webkit-text-fill-color:var(--lk-ink);-webkit-box-shadow:0 0 0 100px var(--lk-field-solid,#edf0f3) inset;caret-color:var(--lk-ink)}
+/* 隐藏密码时：输入框内的系统圆点不再显示，由下方密码点动画直接覆盖在输入区；点小眼睛切换明文时仍正常显示 */
+.lock-field input[type="password"]{color:transparent!important;caret-color:var(--lk-ink)!important}
+.lock-field input[type="password"]:not(:placeholder-shown){caret-color:transparent!important}
+.lock-field input[type="password"]:-webkit-autofill{-webkit-text-fill-color:transparent!important}
 .lock-eye{width:32px;height:32px;flex-shrink:0;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--lk-ink-2);cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s var(--ease)}
 .lock-eye:hover{background:var(--lk-hover);color:var(--lk-ink)}
 .lock-eye:active{transform:scale(.92)}
@@ -963,15 +1021,14 @@ html[data-theme="dusk"] .lock-field{box-shadow:inset 0 1px 0 rgba(255,255,255,.0
 .lock-submit.is-success .ico{animation:lockCheckPop .42s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes lockCheckPop{0%{transform:scale(.3);opacity:0}62%{transform:scale(1.22);opacity:1}100%{transform:scale(1);opacity:1}}
 .lock-field.is-error{border-color:var(--lk-err-border);background:var(--lk-err-bg)}
-.lock-pips{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:22px;margin-top:11px;color:var(--lk-ink-3)}
+.lock-input-wrap .lock-pips{position:absolute;left:0;top:50%;z-index:1;display:flex;align-items:center;gap:8px;height:18px;transform:translateY(-50%);color:var(--lk-ink-3);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s ease}
+.lock-field input:not(:placeholder-shown)[type="password"]+.lock-pips,.lock-pips.is-error{opacity:1;visibility:visible}
+.lock-field.is-error input::placeholder{color:transparent!important}
 .lock-pips i{width:8px;height:8px;flex-shrink:0;border-radius:50%;box-shadow:inset 0 0 0 1.4px var(--lk-pip);transition:background .2s ease,box-shadow .2s ease}
 .lock-pips i.on{background:var(--lk-ink);box-shadow:none}
 .lock-pips i.err{background:var(--lk-err-dot);box-shadow:none}
 .lock-pips.is-error{animation:lockPinShake .42s cubic-bezier(.36,.07,.19,.97) both}
-@keyframes lockPinShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}38%{transform:translateX(7px)}58%{transform:translateX(-5px)}78%{transform:translateX(3px)}}
-.lock-pip-lab{margin-left:5px;font-size:10px;font-weight:650;letter-spacing:.1em;color:var(--lk-ink-3);min-width:44px;text-align:left}
-.lock-pips.is-ok i{background:var(--lk-ink);box-shadow:none}
-.lock-pips.is-ok .lock-pip-lab{color:var(--lk-ink-2)}
+@keyframes lockPinShake{0%,100%{transform:translateY(-50%) translateX(0)}18%{transform:translateY(-50%) translateX(-8px)}38%{transform:translateY(-50%) translateX(7px)}58%{transform:translateY(-50%) translateX(-5px)}78%{transform:translateY(-50%) translateX(3px)}}
 .lock-err{margin:7px 0 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--lk-err);letter-spacing:.01em}
 .lock-err[hidden]{display:none}
 .lock-guest{width:100%;height:40px;margin-top:9px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;border:1px solid var(--lk-chip-border);background:var(--lk-chip);color:var(--lk-ink);font:600 12.5px/1 var(--font);letter-spacing:.01em;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s var(--ease)}
@@ -1063,7 +1120,7 @@ html[data-motion="off"] .lock-screen.is-leaving,html[data-motion="off"].is-unloc
   .lock-name{margin-top:6px;font-size:17px}
   .lock-form{margin-top:10px}
   .lock-field{height:44px}
-  .lock-pips{margin-top:8px;height:20px}
+  .lock-input-wrap .lock-pips{gap:6px}
   .lock-guest{height:36px;margin-top:7px}
 }
 /* 设置 · 锁屏壁纸 */
@@ -2986,6 +3043,13 @@ html[data-theme="dusk"] .window.is-taskview::after{box-shadow:inset 0 0 0 2px #f
 .window.is-taskview:focus-visible{outline:none}
 .window.is-taskview .win-body,.window.is-taskview .win-controls{pointer-events:none}
 .window.is-taskview .win-rz{display:none}
+/* Task View close button: outside .win-controls so it stays clickable while the card body is inert */
+.tv-win-close{display:none}
+.window.is-taskview .tv-win-close{display:grid;place-items:center;position:absolute;z-index:37;top:var(--tv-off,8px);right:var(--tv-off,8px);width:30px;height:30px;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass-4);color:var(--text-2);box-shadow:var(--shadow-soft);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);cursor:pointer;opacity:0;pointer-events:none;transform:scale(var(--tv-inv,1));transform-origin:top right;transition:opacity .16s ease,background .16s ease,color .16s ease,border-color .16s ease}
+.window.is-taskview:hover .tv-win-close,.window.is-taskview:focus-within .tv-win-close,.window.is-taskview .tv-win-close:focus-visible{opacity:1;pointer-events:auto}
+.tv-win-close:hover,.tv-win-close:focus-visible{background:var(--ink);color:var(--on-ink);border-color:transparent;outline:none}
+.tv-win-close .ico{font-size:13px}
+@media (hover:none),(pointer:coarse){.window.is-taskview .tv-win-close{opacity:1;pointer-events:auto}}
 #taskViewBtn.is-open{background:var(--pill-active)}
 body.taskview-on .tb-btn[data-tip]::before{opacity:0!important;visibility:hidden!important}
 @media (max-height:620px){.tv-head{top:12px;height:30px}}
@@ -8154,7 +8218,7 @@ html.guest-mode .guest-tour .win-btn.close{display:grid!important}
 .win-sub,.chip,.kicker,.ctc-badge,.ctc-head .kicker,.ct-form label>span,.ct-socials button,.ct-linkbtn,.ct-quick-actions .btn,.ct-success-actions .btn,.ct-form-note,.ct-success-note,.ct-note,.ct-mailcard small,
 .settings-app small,.set-row-text small,.set-block-head small,.set-lead,.set-size button,.set-wall-opt span,.set-wall-opt small,.set-user small,.set-side-foot,.set-keyrow,
 .taskbar small,.tb-weather small,.tb-clock small,.start-rec small,.qs-toggle span,.qs-geo,.qs-foot,
-.notif-item p,.notif-sec-head button,.tb-menu-copy small,.drop-chips span,.lock-top,.lock-foot,.lock-guest small,.lock-pip-lab,.lock-sub,
+.notif-item p,.notif-sec-head button,.tb-menu-copy small,.drop-chips span,.lock-top,.lock-foot,.lock-guest small,.lock-sub,
 .pj-tags span,.proj-meta,.es-head,.exp-storage small,.radar-readout small,.radar-note,.orbit-chip,.pc-loc,.pc-stats small,.pc-strip,.pc-role,
 .sys-foot{font-size:11px}
 .ctc-badge,.chip,.orbit-chip,.pj-tags span,.set-size button{line-height:1.25}
@@ -8208,10 +8272,23 @@ html.guest-mode .guest-tour .win-btn.close{display:grid!important}
 </style>
 </head>
 <body>
+<!-- ===== Boot splash · 类 Windows 启动加载（DawnUI Blocks Scale + Progress Bar 改编） ===== -->
+<div class="boot-screen" id="bootScreen" role="status" aria-live="polite" aria-label="ZIUO OS 11 正在启动">
+  <div class="boot-core">
+    <div class="boot-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="boot-brand">
+      <b>ZIUO OS 11</b>
+      <span class="boot-status"><span class="bs-zh">正在启动</span><span class="bs-en">Starting up</span><span class="boot-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span>
+    </div>
+    <div class="boot-track" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div class="boot-foot" aria-hidden="true"><span>ZIUO-SURFACE</span><i></i><span>Build 2026.12.27</span></div>
+</div>
 <a class="skip-link" href="#desktop" id="skipLink">跳到桌面主要内容</a>
 
 <!-- ===== No-JS fallback / 静态简介：无脚本环境与搜索引擎也能读到真实信息 ===== -->
 <noscript>
+  <style>.boot-screen{display:none!important}</style>
   <div class="noscript-card" role="note">
     <span class="noscript-mark" aria-hidden="true">Z</span>
     <b>朱嘉硕 · 个人空间（ZIUO OS 11）</b>
@@ -8469,7 +8546,7 @@ html.guest-mode .guest-tour .win-btn.close{display:grid!important}
 
     <!-- Task View backdrop (sits under windows, above desktop) -->
     <div class="taskview-backdrop" id="taskviewBackdrop" aria-hidden="true">
-      <div class="tv-head"><b><svg class="ico" aria-hidden="true"><use href="#i-taskview"/></svg>任务视图</b><i></i><span>点击任意窗口切换 · Esc 退出</span></div>
+      <div class="tv-head"><b><svg class="ico" aria-hidden="true"><use href="#i-taskview"/></svg>任务视图</b><i></i><span>点击窗口切换 · 右上角 × 可关闭 · Esc 退出</span></div>
     </div>
 
     <!-- Windows are rendered here by JS -->
@@ -9024,13 +9101,15 @@ html.guest-mode .guest-tour .win-btn.close{display:grid!important}
       <small class="lock-sub">演示锁屏 · 本机入口</small>
       <form class="lock-form" id="lockForm" novalidate>
         <div class="lock-field">
-          <input type="password" id="lockPassword" name="password" placeholder="输入密码" autocomplete="current-password" aria-label="账号密码" autocapitalize="off" spellcheck="false">
+          <div class="lock-input-wrap">
+            <input type="password" id="lockPassword" name="password" placeholder="输入密码" autocomplete="current-password" aria-label="账号密码" autocapitalize="off" spellcheck="false">
+            <div class="lock-pips" id="lockPips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
           <button class="lock-eye" id="lockEye" type="button" aria-label="显示密码" aria-pressed="false" title="显示密码">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="lock-eye-slash" d="M4 4l16 16"/></svg>
           </button>
           <button class="lock-submit" id="lockSubmit" type="submit" aria-label="登录账号" title="登录账号"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
         </div>
-        <div class="lock-pips" id="lockPips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="lock-pip-lab" id="lockPipText">输入密码</span></div>
         <p class="lock-err" id="lockError" role="alert" hidden></p>
       </form>
       <button class="lock-guest" id="lockGuestBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>访客体验</span><small>7 件作品可直接体验</small></button>
@@ -25446,7 +25525,8 @@ unzip archive.zip`
         </div>
       </header>
       <div class="win-body">${def.render(win)}</div>
-      <div class="win-resizers" aria-hidden="true">${['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map((dir) => `<span class="win-rz" data-dir="${dir}"></span>`).join('')}</div>`;
+      <div class="win-resizers" aria-hidden="true">${['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map((dir) => `<span class="win-rz" data-dir="${dir}"></span>`).join('')}</div>
+      <button class="tv-win-close" type="button" data-tv-close aria-label="关闭窗口" title="关闭窗口">${icon('close')}</button>`;
     record.el = win;
     record.openedAt = Number(record.openedAt) || Date.now();
     record.openedMobile = isMobile();
@@ -25658,10 +25738,10 @@ unzip archive.zip`
     win._cleanup = null;
     try { fn(); } catch (err) {}
   }
-  function closeWindow(id) {
+  function closeWindow(id, opts) {
     const rec = state.windows.get(id);
     if (!rec || !rec.el) return;
-    if (state.taskView) closeTaskView();
+    if (state.taskView && !(opts && opts.keepTaskView)) closeTaskView();
     const win = rec.el;
     if (win.classList.contains('is-closing')) return;
     if (id === 'recycle') state.recycleConfirm = null;
@@ -25680,7 +25760,7 @@ unzip archive.zip`
       win.remove();
       if (state.windows.get(id) === rec) state.windows.delete(id);
       refreshSeamHandles();
-      if (state.activeId === null) {
+      if (state.activeId === null && !state.taskView) {
         const next = topVisibleWindow();
         if (next) focusWindow(next.id);
       }
@@ -26141,6 +26221,72 @@ unzip archive.zip`
     }
     return slots;
   }
+  function layoutTaskView(tv) {
+    if (!tv || state.taskView !== tv) return;
+    const recs = [];
+    tv.recs.forEach((meta, id) => {
+      const rec = state.windows.get(id);
+      if (rec && rec.el && rec.el.isConnected && !rec.el.classList.contains('is-closing')) recs.push(rec);
+    });
+    if (!recs.length) return;
+    const slots = computeTaskViewSlots(recs.length);
+    recs.forEach((rec, i) => {
+      const win = rec.el, meta = tv.recs.get(rec.id), slot = slots[i], r = meta.rect;
+      const s = Math.max(0.001, Math.min(slot.w / r.w, slot.h / r.h, 1));
+      const cw = r.w * s, ch = r.h * s;
+      /* Origin stays 50% 50% (same as normal windows) so entering/leaving Task View never snaps. */
+      const tx = slot.x + (slot.w - cw) / 2 - (r.x + r.w * (1 - s) / 2);
+      const ty = slot.y + (slot.h - ch) / 2 - (r.y + r.h * (1 - s) / 2);
+      win.style.transform = `translate3d(${Math.round(tx)}px,${Math.round(ty)}px,0) scale(${s.toFixed(4)})`;
+      /* Counter-scale the close button so it stays a crisp, constant-size hit target on the scaled card */
+      win.style.setProperty('--tv-inv', (1 / s).toFixed(4));
+      win.style.setProperty('--tv-off', (8 / s).toFixed(1) + 'px');
+    });
+  }
+  function closeTaskViewWindow(id) {
+    const tv = state.taskView;
+    if (!tv || !id) return;
+    const rec = state.windows.get(id);
+    const meta = tv.recs.get(id);
+    if (!rec || !rec.el) {
+      tv.recs.delete(id);
+      if (tv.recs.size) layoutTaskView(tv); else closeTaskView();
+      return;
+    }
+    const win = rec.el;
+    if (win.classList.contains('is-closing')) return;
+    const keepTransform = win.style.transform;
+    tv.recs.delete(id);
+    if (meta) {
+      if (meta.body) meta.body.inert = false;
+      if (meta.controls) meta.controls.inert = false;
+      win.setAttribute('tabindex', meta.prevTab == null ? '-1' : meta.prevTab);
+    }
+    win.classList.remove('is-taskview');
+    win.style.removeProperty('--tv-inv');
+    win.style.removeProperty('--tv-off');
+    closeWindow(id, { keepTaskView: true });
+    if (win.isConnected) {
+      /* Fade out in place at the Task View card position instead of snapping back to the original rect */
+      win.style.transform = keepTransform;
+      win.style.visibility = 'visible';
+      win.style.opacity = '1';
+      void win.offsetWidth;
+      win.style.opacity = '0';
+    }
+    if (!tv.recs.size) { closeTaskView(); return; }
+    layoutTaskView(tv);
+    state.activeId = null;
+    updateTaskbar();
+    const firstId = tv.recs.keys().next().value;
+    setTimeout(() => {
+      if (state.taskView !== tv) return;
+      const firstRec = state.windows.get(firstId);
+      if (firstRec && firstRec.el && firstRec.el.classList.contains('is-taskview')) {
+        try { firstRec.el.focus({ preventScroll: true }); } catch (err) {}
+      }
+    }, 60);
+  }
   function openTaskView() {
     if (state.taskView) return;
     if (isMobile()) { showToast('任务视图在桌面端可用', 1800, 'layout'); return; }
@@ -26188,16 +26334,7 @@ unzip archive.zip`
     refreshSeamHandles();
     /* Flush layout so each window animates from its real position into its card slot */
     void backdrop.offsetWidth;
-    const slots = computeTaskViewSlots(recs.length);
-    recs.forEach((rec, i) => {
-      const win = rec.el, meta = tv.recs.get(rec.id), slot = slots[i], r = meta.rect;
-      const s = Math.min(slot.w / r.w, slot.h / r.h, 1);
-      const cw = r.w * s, ch = r.h * s;
-      /* Origin stays 50% 50% (same as normal windows) so entering/leaving Task View never snaps. */
-      const tx = slot.x + (slot.w - cw) / 2 - (r.x + r.w * (1 - s) / 2);
-      const ty = slot.y + (slot.h - ch) / 2 - (r.y + r.h * (1 - s) / 2);
-      win.style.transform = `translate3d(${Math.round(tx)}px,${Math.round(ty)}px,0) scale(${s.toFixed(4)})`;
-    });
+    layoutTaskView(tv);
     const firstWin = recs[0] && recs[0].el;
     if (firstWin) setTimeout(() => {
       if (state.taskView === tv && firstWin.isConnected) { try { firstWin.focus({ preventScroll: true }); } catch (err) {} }
@@ -26216,6 +26353,8 @@ unzip archive.zip`
         const win = rec.el;
         win.classList.remove('is-taskview');
         win.style.transform = '';
+        win.style.removeProperty('--tv-inv');
+        win.style.removeProperty('--tv-off');
         if (meta.body) meta.body.inert = false;
         if (meta.controls) meta.controls.inert = false;
         win.setAttribute('tabindex', meta.prevTab == null ? '-1' : meta.prevTab);
@@ -28340,10 +28479,6 @@ unzip archive.zip`
   let lockRevealDoneTimer = 0;
   let lockPipResetTimer = 0;
 
-  function setLockPipText(text) {
-    const lab = $('#lockPipText');
-    if (lab) lab.textContent = text;
-  }
   function resetLockPipState() {
     clearTimeout(lockPipResetTimer);
     lockPipResetTimer = 0;
@@ -28352,7 +28487,6 @@ unzip archive.zip`
       row.classList.remove('is-error', 'is-ok');
       row.querySelectorAll('i').forEach((pip) => pip.classList.remove('on', 'err'));
     }
-    setLockPipText('输入密码');
   }
   function syncLockPips(pop) {
     const row = $('#lockPips'), input = $('#lockPassword');
@@ -28371,7 +28505,6 @@ unzip archive.zip`
         try { pip.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 200, easing: 'ease-out' }); } catch (err) {}
       }
     });
-    setLockPipText('输入密码');
   }
   function clearLockError() {
     const lock = $('#lockScreen');
@@ -28433,7 +28566,6 @@ unzip archive.zip`
     row.classList.remove('is-error');
     row.classList.add('is-ok');
     pips.forEach((pip) => { pip.classList.remove('err'); pip.classList.add('on'); });
-    setLockPipText('验证通过');
     if (dawnMotion()) {
       pips.forEach((pip, idx) => {
         try { pip.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-8px) scale(1.22)' }, { transform: 'translateY(0) scale(1)' }], { duration: 420, delay: idx * 50, easing: 'ease-out' }); } catch (err) {}
@@ -28475,11 +28607,15 @@ unzip archive.zip`
     if (os) os.setAttribute('inert', '');
     document.documentElement.classList.add('lock-open');
     dawnPadlock(false);
-    setTimeout(() => {
-      if (!lock.classList.contains('is-open') || lock.classList.contains('is-leaving')) return;
-      const inp = $('#lockPassword');
-      if (inp) { try { inp.focus({ preventScroll: true }); } catch (err2) {} }
-    }, 160);
+    /* 开机首次进入先经过启动层：延迟聚焦，手机端不自动弹键盘遮挡锁屏 */
+    const focusDelay = reason === 'boot' ? 1150 : 160;
+    if (!(reason === 'boot' && isMobile())) {
+      setTimeout(() => {
+        if (!lock.classList.contains('is-open') || lock.classList.contains('is-leaving')) return;
+        const inp = $('#lockPassword');
+        if (inp) { try { inp.focus({ preventScroll: true }); } catch (err2) {} }
+      }, focusDelay);
+    }
   }
   function lockDesktop(reason) { openLockScreen(reason || 'lock'); }
   function closeLockScreen(opts) {
@@ -28550,14 +28686,12 @@ unzip archive.zip`
       row.classList.remove('is-ok');
       if (hadDots) {
         pips.forEach((p) => { if (p.classList.contains('on')) p.classList.add('err'); });
-        setLockPipText('请重试');
         if (dawnMotion()) {
           row.classList.remove('is-error'); void row.offsetWidth; row.classList.add('is-error');
           clearTimeout(lockPipResetTimer);
           lockPipResetTimer = setTimeout(() => {
             row.classList.remove('is-error');
             pips.forEach((p) => p.classList.remove('err', 'on'));
-            setLockPipText('输入密码');
           }, 560);
         } else {
           pips.forEach((p) => p.classList.remove('err', 'on'));
@@ -33524,6 +33658,13 @@ unzip archive.zip`
       const t = e.target instanceof Element ? e.target : null;
       if (!t) return;
       if (t.closest('#taskViewBtn')) { e.preventDefault(); e.stopPropagation(); closeTaskView(); return; }
+      const tvClose = t.closest('[data-tv-close]');
+      if (tvClose) {
+        e.preventDefault(); e.stopPropagation();
+        const tvWin = tvClose.closest('.window.is-taskview');
+        if (tvWin) closeTaskViewWindow(tvWin.dataset.winId);
+        return;
+      }
       const winEl = t.closest('.window');
       if (winEl) { e.preventDefault(); e.stopPropagation(); selectTaskViewWindow(winEl.dataset.winId); return; }
       if (t.closest('#taskviewBackdrop')) { e.preventDefault(); e.stopPropagation(); closeTaskView(); return; }
@@ -33770,7 +33911,11 @@ unzip archive.zip`
           if (state.taskView && state.taskView.recs) {
             state.taskView.recs.forEach((meta, wid) => {
               const rec = state.windows.get(wid);
-              if (rec && rec.el && rec.el.classList.contains('is-taskview')) tvList.push(rec.el);
+              if (rec && rec.el && rec.el.classList.contains('is-taskview')) {
+                tvList.push(rec.el);
+                const closeBtn = rec.el.querySelector('[data-tv-close]');
+                if (closeBtn) tvList.push(closeBtn);
+              }
             });
           }
           if (tvList.length) {
@@ -33782,8 +33927,19 @@ unzip archive.zip`
           return;
         }
         if (key === 'Enter' || key === ' ') {
+          const tvCloseBtn = e.target instanceof Element ? e.target.closest('[data-tv-close]') : null;
+          if (tvCloseBtn) {
+            e.preventDefault();
+            const tvWin = tvCloseBtn.closest('.window.is-taskview');
+            if (tvWin) closeTaskViewWindow(tvWin.dataset.winId);
+            return;
+          }
           const tvWin = e.target instanceof Element ? e.target.closest('.window.is-taskview') : null;
           if (tvWin) { e.preventDefault(); selectTaskViewWindow(tvWin.dataset.winId); return; }
+        }
+        if (key === 'Delete' || key === 'Backspace') {
+          const tvWin = e.target instanceof Element && !e.target.closest('[data-tv-close]') ? e.target.closest('.window.is-taskview') : null;
+          if (tvWin) { e.preventDefault(); closeTaskViewWindow(tvWin.dataset.winId); return; }
         }
         if (key === 'F5') e.preventDefault();
         return;
@@ -36683,58 +36839,119 @@ unzip archive.zip`
     }, true);
   }
 
+/* =========================================================
+     Boot · 首次进入：类 Windows 启动加载 → 锁屏 → 桌面
+     - 启动层由纯 CSS 驱动，HTML 解析期间就能看到，不再闪出未初始化的任务栏/桌面
+     - 非访客一律先打开锁屏，等全部初始化完成后再揭开启动层（锁屏以完整不透明状态出现）
+     - 初始化步骤彼此隔离，单个模块异常不会把整页卡在启动层
+     ========================================================= */
+  const BOOT_MIN_MS = 3000; /* 启动动画最短展示 3 秒（从进入页面开始计时） */
+  let bootFinishTimer = 0;
+
+  function bootElapsedMs() {
+    try {
+      if (window.performance && typeof performance.now === 'function') return performance.now();
+    } catch (err) {}
+    return 0;
+  }
+
+  function runInitStep(name, fn) {
+    try {
+      return fn();
+    } catch (err) {
+      try { console.error('[ZIUO boot] ' + name + ' 初始化失败', err); } catch (err2) {}
+      return undefined;
+    }
+  }
+
+  function finishBoot() {
+    const root = document.documentElement;
+    if (!root.classList.contains('is-booting')) return;
+    clearTimeout(bootFinishTimer);
+    const wait = Math.max(0, BOOT_MIN_MS - bootElapsedMs());
+    bootFinishTimer = setTimeout(() => {
+      if (!root.classList.contains('is-booting')) return;
+      /* 兜底：即使 openLockScreen 意外失败，也在揭幕前把锁屏以完整状态放到启动层下面 */
+      if (!root.classList.contains('guest-mode')) {
+        const lock = $('#lockScreen');
+        if (lock && !lock.classList.contains('is-open') && !lock.classList.contains('is-leaving')) {
+          try {
+            openLockScreen('boot');
+          } catch (err) {
+            lock.classList.remove('is-gone', 'is-leaving');
+            lock.classList.add('is-open');
+            lock.setAttribute('aria-hidden', 'false');
+            const os = $('#os');
+            if (os) os.setAttribute('inert', '');
+            root.classList.add('lock-open');
+          }
+        }
+      }
+      root.classList.add('app-ready', 'boot-ready');
+      root.classList.remove('is-booting');
+      const boot = $('#bootScreen');
+      if (boot) boot.setAttribute('aria-hidden', 'true');
+      setTimeout(() => { try { root.classList.add('boot-done'); } catch (err) {} }, 700);
+    }, wait);
+  }
+
   /* =========================================================
      Init
      ========================================================= */
   function init() {
-    applyPrefs(false);
-    const guestBoot = isGuestBoot();
+    const root = document.documentElement;
+    runInitStep('applyPrefs', () => applyPrefs(false));
+    const guestBoot = runInitStep('isGuestBoot', () => isGuestBoot()) === true;
     let guestHash = '';
     if (guestBoot) {
-      document.documentElement.classList.add('guest-mode');
-      const rawHash = location.hash || '';
-      const bare = rawHash.replace(/^#\/?/, '').toLowerCase();
-      if (bare && bare !== 'guest' && bare !== 'demo' && isManagedDeepLink(rawHash) && /^#(works|about|skills|contact|project\/)/.test(rawHash.toLowerCase())) guestHash = rawHash;
-      try {
-        const u = new URL(location.href);
-        u.searchParams.set('guest', '1');
-        u.hash = guestHash;
-        history.replaceState(null, '', u.pathname + u.search + u.hash);
-      } catch (err) {}
+      root.classList.add('guest-mode');
+      runInitStep('guest-url', () => {
+        const rawHash = location.hash || '';
+        const bare = rawHash.replace(/^#\/?/, '').toLowerCase();
+        if (bare && bare !== 'guest' && bare !== 'demo' && isManagedDeepLink(rawHash) && /^#(works|about|skills|contact|project\/)/.test(rawHash.toLowerCase())) guestHash = rawHash;
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set('guest', '1');
+          u.hash = guestHash;
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (err) {}
+      });
     } else {
-      openLockScreen('boot');
+      runInitStep('openLockScreen', () => openLockScreen('boot'));
     }
-    renderStartRecommend();
-    renderStartResults('');
-    initDesktopIcons();
-    initShortcutDialog();
-    initRecycleConfirmDialog();
-    initViewMenu();
-    initNewMenu();
-    initDesktopFiles();
-    syncDesktopRecycleBadge();
-    initFlow();
-    initMorrow();
-    initLumen();
-    initOrbit();
-    initTaskbarAndFlyouts();
-    initStartSearch();
-    initClock();
-    initCalendar();
-    initNotifications();
-    initShortcutGuide();
-    initWidgetsAndSliders();
-    initDeskWidgets();
-    initFeatureExtras();
-    initLockScreen();
-    initGlobalEvents();
-    initDawnUI();
-    try { armAudioUnlockGesture(); } catch (err) {}
-    try { applyLanguage(prefs.lang === 'en' ? 'en' : 'zh', { silent: true }); } catch (err) {}
-    try { syncBackupInfo(); maybeRemindBackup(); } catch (err) {}
-    try { armAutoPerfWatch(); } catch (err) {}
-    const skipLink = document.getElementById('skipLink');
-    if (skipLink && !skipLink.__zjsBound) {
+    /* 锁屏交互先绑定：即使后续某个模块初始化失败，锁屏与访客入口也始终可用 */
+    runInitStep('initLockScreen', () => initLockScreen());
+    runInitStep('renderStartRecommend', () => renderStartRecommend());
+    runInitStep('renderStartResults', () => renderStartResults(''));
+    runInitStep('initDesktopIcons', () => initDesktopIcons());
+    runInitStep('initShortcutDialog', () => initShortcutDialog());
+    runInitStep('initRecycleConfirmDialog', () => initRecycleConfirmDialog());
+    runInitStep('initViewMenu', () => initViewMenu());
+    runInitStep('initNewMenu', () => initNewMenu());
+    runInitStep('initDesktopFiles', () => initDesktopFiles());
+    runInitStep('syncDesktopRecycleBadge', () => syncDesktopRecycleBadge());
+    runInitStep('initFlow', () => initFlow());
+    runInitStep('initMorrow', () => initMorrow());
+    runInitStep('initLumen', () => initLumen());
+    runInitStep('initOrbit', () => initOrbit());
+    runInitStep('initTaskbarAndFlyouts', () => initTaskbarAndFlyouts());
+    runInitStep('initStartSearch', () => initStartSearch());
+    runInitStep('initClock', () => initClock());
+    runInitStep('initCalendar', () => initCalendar());
+    runInitStep('initNotifications', () => initNotifications());
+    runInitStep('initShortcutGuide', () => initShortcutGuide());
+    runInitStep('initWidgetsAndSliders', () => initWidgetsAndSliders());
+    runInitStep('initDeskWidgets', () => initDeskWidgets());
+    runInitStep('initFeatureExtras', () => initFeatureExtras());
+    runInitStep('initGlobalEvents', () => initGlobalEvents());
+    runInitStep('initDawnUI', () => initDawnUI());
+    runInitStep('armAudioUnlockGesture', () => armAudioUnlockGesture());
+    runInitStep('applyLanguage', () => applyLanguage(prefs.lang === 'en' ? 'en' : 'zh', { silent: true }));
+    runInitStep('backup', () => { syncBackupInfo(); maybeRemindBackup(); });
+    runInitStep('armAutoPerfWatch', () => armAutoPerfWatch());
+    runInitStep('skipLink', () => {
+      const skipLink = document.getElementById('skipLink');
+      if (!skipLink || skipLink.__zjsBound) return;
       skipLink.__zjsBound = true;
       skipLink.addEventListener('click', (e) => {
         e.preventDefault();
@@ -36746,17 +36963,19 @@ unzip archive.zip`
         };
         focusFirst();
       });
-    }
-    updateTaskbar();
+    });
+    runInitStep('updateTaskbar', () => updateTaskbar());
     /* 地址栏里带 #works / #project/lumen 之类的深链接时，直接打开对应窗口 */
-    const deepOpened = guestBoot ? (guestHash ? openDeepLink(guestHash) : false) : openDeepLink(location.hash);
+    let deepOpened = false;
+    runInitStep('openDeepLink', () => {
+      deepOpened = guestBoot ? (guestHash ? openDeepLink(guestHash) : false) : openDeepLink(location.hash);
+    });
     state.deepLinkReady = true;
-    if (!deepOpened && !isMobile()) {
-      openApp('about');
-    }
-    syncDeepLink();
-    document.documentElement.classList.add('app-ready');
-    if (prefs.welcome) {
+    if (!deepOpened && !isMobile()) runInitStep('openApp(about)', () => openApp('about'));
+    runInitStep('syncDeepLink', () => syncDeepLink());
+    root.classList.add('app-ready');
+    finishBoot();
+    if (prefs && prefs.welcome) {
       setTimeout(() => {
         const toastEl = $('#toast');
         if (toastEl && toastEl.classList.contains('is-visible')) return;
@@ -36773,6 +36992,34 @@ unzip archive.zip`
   } else {
     init();
   }
+})();
+</script>
+<script>
+/* 启动兜底（ES5）：主脚本异常或设备过慢时，避免启动层永久遮挡锁屏/桌面 */
+(function () {
+  var root = document.documentElement;
+  function reveal() {
+    if (!root.classList.contains('is-booting')) return;
+    if (!root.classList.contains('guest-mode')) {
+      var lock = document.getElementById('lockScreen');
+      if (lock) { lock.classList.add('is-open'); lock.setAttribute('aria-hidden', 'false'); }
+      var os = document.getElementById('os');
+      if (os && os.setAttribute) { try { os.setAttribute('inert', ''); } catch (e) {} }
+      root.classList.add('lock-open');
+    }
+    root.classList.add('app-ready', 'boot-ready', 'boot-done', 'boot-fallback');
+    root.classList.remove('is-booting', 'is-unlocking');
+    var boot = document.getElementById('bootScreen');
+    if (boot) boot.setAttribute('aria-hidden', 'true');
+  }
+  var timer = setTimeout(reveal, 15000);
+  window.addEventListener('error', function (e) {
+    if (e && e.target && e.target !== window) return;
+    setTimeout(reveal, 60);
+  }, true);
+  var watch = setInterval(function () {
+    if (!root.classList.contains('is-booting')) { clearTimeout(timer); clearInterval(watch); }
+  }, 400);
 })();
 </script>
 <!-- 整屏亮度遮罩（快速设置里的亮度滑杆控制其不透明度） -->
